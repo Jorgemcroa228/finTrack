@@ -1,0 +1,24 @@
+# AGENTS.md
+
+finTrack: sistema de gestion de gastos personales.
+
+## Documentación
+- Producto: docs/product.md
+- Stack: docs/tech-stack.md
+- Arquitectura: docs/architecture.md
+- Specs: docs/specs/NNN-nombre/
+
+## Flujo de trabajo
+1. No escribas código sin una spec aprobada.
+2. Antes de programar, escribe plan.md (con su sección de Pruebas) y tasks.md 
+en la carpeta de la spec.
+3. Haz una task a la vez, con sus pruebas, y márcala con [x] solo si las 
+pruebas pasan.
+
+## Comandos
+ - Backend: cd backend && npm run dev (puerto 3000)- Pruebas backend: cd backend && npm test
+ - Frontend: cd frontend && npm start (puerto 4200)- Pruebas frontend: cd frontend && ng test
+## Reglas
+- Toda spec debe tener pruebas unitarias.
+- No agregues dependencias sin preguntar.
+- Código y nombres en inglés, docs en español.
