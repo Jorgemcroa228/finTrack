@@ -1,1 +1,181 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --sky-blue: #87ceeb;
+  --sky-blue-light: #bfe6f5;
+  /* Darker sky blue for text: #87ceeb on white is not readable (contrast ~1.6:1). */
+  --sky-blue-text: #075985;
+  --sky-blue-dark: #0c4a6e;
+  --cloud-white: #f8fafc;
+  --danger: #b91c1c;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cloud-white);
+  color: #1e293b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------- Wave button: sky-blue text on a cloud-white box, light-blue wave on hover ---------- */
+.wave-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.2rem;
+  border: 2px solid var(--sky-blue);
+  border-radius: 999px;
+  background: var(--cloud-white);
+  color: var(--sky-blue-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Water that rises from the bottom. */
+.wave-btn::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 0;
+  background: var(--sky-blue-light);
+  z-index: -1;
+  transition: height 0.45s ease;
+}
+
+/* Wave crest that rides on top of the water and rolls sideways. */
+.wave-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100% + 24px);
+  height: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 6'%3E%3Cpath d='M0 6V3Q6 0 12 3T24 3V6Z' fill='%23bfe6f5'/%3E%3C/svg%3E")
+    repeat-x 0 0 / 24px 6px;
+  opacity: 0;
+  z-index: -1;
+  transition:
+    bottom 0.45s ease,
+    opacity 0.2s ease;
+  animation: wave-roll 1s linear infinite;
+}
+
+.wave-btn:hover::before,
+.wave-btn:focus-visible::before {
+  height: calc(100% - 5px);
+}
+
+.wave-btn:hover::after,
+.wave-btn:focus-visible::after {
+  bottom: calc(100% - 6px);
+  opacity: 1;
+}
+
+.wave-btn:focus-visible {
+  outline: 3px solid var(--sky-blue-dark);
+  outline-offset: 2px;
+}
+
+.wave-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@keyframes wave-roll {
+  to {
+    transform: translateX(-24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-btn::after {
+    display: none;
+  }
+
+  .wave-btn::before {
+    transition: none;
+  }
+
+  .wave-btn:hover::before,
+  .wave-btn:focus-visible::before {
+    height: 100%;
+  }
+}
+
+.wave-btn.danger {
+  border-color: #fca5a5;
+  color: var(--danger);
+}
+
+/* ---------- Pages and forms ---------- */
+.page {
+  max-width: 720px;
+  margin: 2.5rem auto;
+  padding: 0 1rem;
+}
+
+.page h1 {
+  color: var(--sky-blue-dark);
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--sky-blue-light);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--sky-blue);
+  border-color: var(--sky-blue);
+}
+
+.field-error,
+.error-banner {
+  color: var(--danger);
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.success-banner {
+  color: #15803d;
+  margin: 0;
+}
+
+.hint {
+  color: #64748b;
+  font-size: 0.9rem;
+}

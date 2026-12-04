@@ -1,16 +1,16 @@
 .home {
-  min-height: 100vh;
+  min-height: calc(100vh - 70px);
   display: grid;
   place-content: center;
   text-align: center;
-  font-family: system-ui, sans-serif;
 }
 
 h1 {
   margin: 0;
   font-size: 3rem;
+  color: var(--sky-blue-dark);
 }
 
 .api-status {
-  color: #555;
+  color: #475569;
 }

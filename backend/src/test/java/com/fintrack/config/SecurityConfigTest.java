@@ -14,7 +14,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import com.fintrack.sunny.SunnyController;
 
 @WebMvcTest(SunnyController.class)
-@Import(SecurityConfig.class)
+@Import({ SecurityConfig.class, JwtConfig.class })
 class SecurityConfigTest {
 
     private static final String FRONTEND = "http://localhost:4200";

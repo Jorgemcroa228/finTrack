@@ -14,7 +14,7 @@ ingresos y gastos y saber en qué se va su dinero.
 | # | Spec | Qué entrega |
 |---|------|-------------|
 | 000 | Arquitectura | Backend y frontend arrancan, se comunican y el backend usa MySQL. |
-| 001 | Autenticación | Registro, login con JWT y contraseñas cifradas. |
+| 001 | Login | Navbar, registro, login con JWT, gestión de la cuenta y billeteras con contraseña. |
 | 002+ | Movimientos | Registrar, listar, editar y borrar ingresos y gastos (por definir). |
 
 ## Fuera de alcance (por ahora)

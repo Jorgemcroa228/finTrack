@@ -1,0 +1,18 @@
+<header class="navbar">
+  <a routerLink="/" class="brand">fintrack</a>
+
+  <nav class="actions" aria-label="Principal">
+    @if (user(); as u) {
+      <span class="user-name">{{ u.name }}</span>
+      <a routerLink="/wallets" class="nav-link">Wallets</a>
+      <a routerLink="/account" class="nav-link">Account</a>
+      @if (isAdmin()) {
+        <a routerLink="/admin/users" class="nav-link">Admin</a>
+      }
+      <button type="button" class="wave-btn" (click)="logout()">Log out</button>
+    } @else {
+      <a routerLink="/login" class="wave-btn">Log in</a>
+      <a routerLink="/signup" class="wave-btn">Sign up</a>
+    }
+  </nav>
+</header>

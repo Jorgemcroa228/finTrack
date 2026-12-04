@@ -1,43 +1,22 @@
 import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { App } from './app';
 
 describe('App', () => {
-  let httpMock: HttpTestingController;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
+  it('renders the navbar and the router outlet', async () => {
+    localStorage.clear();
+    TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
-    }).compileComponents();
-    httpMock = TestBed.inject(HttpTestingController);
-  });
-
-  afterEach(() => httpMock.verify());
-
-  async function render(respond: (url: string) => void) {
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+    });
     const fixture = TestBed.createComponent(App);
-    respond('http://localhost:3000/api/sunny');
     await fixture.whenStable();
-    return fixture.nativeElement as HTMLElement;
-  }
+    const el = fixture.nativeElement as HTMLElement;
 
-  it('shows the text "fintrack"', async () => {
-    const el = await render((url) => httpMock.expectOne(url).flush({ status: 'ok' }));
-    expect(el.querySelector('h1')?.textContent).toContain('fintrack');
-  });
-
-  it('shows "API: ok" when /api/sunny answers ok', async () => {
-    const el = await render((url) => httpMock.expectOne(url).flush({ status: 'ok' }));
-    expect(el.querySelector('.api-status')?.textContent).toContain('API: ok');
-  });
-
-  it('shows "API: error" when /api/sunny fails', async () => {
-    const el = await render((url) =>
-      httpMock.expectOne(url).flush('down', { status: 500, statusText: 'Server Error' }),
-    );
-    expect(el.querySelector('.api-status')?.textContent).toContain('API: error');
+    expect(el.querySelector('app-navbar')).not.toBeNull();
+    expect(el.querySelector('router-outlet')).not.toBeNull();
   });
 });

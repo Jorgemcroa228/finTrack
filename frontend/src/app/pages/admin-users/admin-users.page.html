@@ -1,0 +1,60 @@
+<main class="page wide">
+  <h1>Usuarios</h1>
+
+  @if (error(); as message) {
+    <p class="error-banner" role="alert">{{ message }}</p>
+  }
+
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Nombre</th>
+          <th scope="col">Correo</th>
+          <th scope="col">Rol</th>
+          <th scope="col">Alta</th>
+          <th scope="col" class="num">Billeteras</th>
+          <th scope="col"><span class="sr-only">Acciones</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users(); track user.id) {
+          @if (editingId() === user.id) {
+            <tr [formGroup]="editForm" data-testid="edit-row">
+              <td><input aria-label="Nombre" type="text" formControlName="name" /></td>
+              <td><input aria-label="Correo" type="email" formControlName="email" /></td>
+              <td>
+                <select aria-label="Rol" formControlName="role">
+                  <option value="USER">USER</option>
+                  <option value="ADMIN">ADMIN</option>
+                </select>
+              </td>
+              <td>{{ user.createdAt | date: 'shortDate' }}</td>
+              <td class="num">{{ user.walletCount }}</td>
+              <td class="row-actions">
+                <button type="button" class="wave-btn" (click)="save(user.id)">Guardar</button>
+                <button type="button" class="wave-btn" (click)="cancel()">Cancelar</button>
+              </td>
+            </tr>
+          } @else {
+            <tr data-testid="user-row">
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.role }}</td>
+              <td>{{ user.createdAt | date: 'shortDate' }}</td>
+              <td class="num">{{ user.walletCount }}</td>
+              <td class="row-actions">
+                <button type="button" class="wave-btn" (click)="edit(user)">Editar</button>
+                <button type="button" class="wave-btn danger" (click)="remove(user)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        } @empty {
+          <tr>
+            <td colspan="6" class="hint">No hay usuarios.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</main>

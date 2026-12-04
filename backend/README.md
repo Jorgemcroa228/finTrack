@@ -22,10 +22,24 @@ El esquema (tablas) lo crea Flyway al arrancar, con los archivos de
 | `DB_URL` | `jdbc:mysql://localhost:3306/fintrack` | URL JDBC de MySQL |
 | `DB_USER` | `fintrack_app` | Usuario de la base |
 | `DB_PASSWORD` | (vacío) | Contraseña del usuario |
+| `JWT_SECRET` | (aleatorio) | Secreto para firmar los JWT, **mínimo 32 caracteres**. Si no se define se usa uno aleatorio y las sesiones se pierden al reiniciar el backend. |
+| `JWT_EXPIRATION_MINUTES` | `60` | Minutos que dura una sesión |
+| `ADMIN_EMAIL` | (vacío) | Correo del primer administrador |
+| `ADMIN_PASSWORD` | (vacío) | Contraseña del primer administrador (mínimo 8 caracteres) |
 
-PowerShell:
+### Primer administrador
+Al arrancar, si **no existe ningún administrador** y están definidas
+`ADMIN_EMAIL` y `ADMIN_PASSWORD`, el backend crea ese usuario con rol `ADMIN`
+(o promueve al usuario que ya tenga ese correo, sin cambiar su contraseña).
+Si ya hay un administrador no hace nada, así que después puedes quitar estas
+variables. Los demás administradores se nombran desde la página `/admin/users`.
+
+PowerShell (las variables solo duran en esa terminal):
 ```powershell
 $env:DB_PASSWORD = "cambia-esta-clave"
+$env:JWT_SECRET = "una-frase-secreta-larga-de-al-menos-32-caracteres"
+$env:ADMIN_EMAIL = "admin@fintrack.local"     # solo la primera vez
+$env:ADMIN_PASSWORD = "clave-del-admin"       # solo la primera vez
 ```
 
 ## Comandos

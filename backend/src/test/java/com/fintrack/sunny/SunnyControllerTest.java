@@ -10,10 +10,11 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
+import com.fintrack.config.JwtConfig;
 import com.fintrack.config.SecurityConfig;
 
 @WebMvcTest(SunnyController.class)
-@Import(SecurityConfig.class)
+@Import({ SecurityConfig.class, JwtConfig.class })
 class SunnyControllerTest {
 
     @Autowired

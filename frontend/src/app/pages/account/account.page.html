@@ -1,0 +1,76 @@
+<main class="page">
+  <h1>Mi cuenta</h1>
+
+  @if (user(); as u) {
+    <p class="hint" data-testid="account-summary">{{ u.name }} · {{ u.email }} · {{ u.role }}</p>
+  }
+
+  <section class="card">
+    <h2>Actualizar datos</h2>
+    <form class="form" [formGroup]="updateForm" (ngSubmit)="update()" novalidate>
+      <div class="field">
+        <label for="account-name">Nombre</label>
+        <input id="account-name" type="text" formControlName="name" autocomplete="name" />
+        @if (updateForm.controls.name.touched && updateForm.controls.name.invalid) {
+          <p class="field-error">Introduce tu nombre (máximo 100 caracteres).</p>
+        }
+      </div>
+      <div class="field">
+        <label for="account-email">Correo</label>
+        <input id="account-email" type="email" formControlName="email" autocomplete="email" />
+        @if (updateForm.controls.email.touched && updateForm.controls.email.invalid) {
+          <p class="field-error">Introduce un correo válido.</p>
+        }
+      </div>
+      <div class="field">
+        <label for="account-new-password">Nueva contraseña (opcional)</label>
+        <input id="account-new-password" type="password" formControlName="newPassword" autocomplete="new-password" />
+        @if (updateForm.controls.newPassword.touched && updateForm.controls.newPassword.invalid) {
+          <p class="field-error">La contraseña debe tener al menos 8 caracteres.</p>
+        }
+      </div>
+      <div class="field">
+        <label for="account-current-password">Contraseña actual</label>
+        <input
+          id="account-current-password"
+          type="password"
+          formControlName="currentPassword"
+          autocomplete="current-password"
+        />
+        @if (updateForm.controls.currentPassword.touched && updateForm.controls.currentPassword.invalid) {
+          <p class="field-error">Introduce tu contraseña actual para confirmar.</p>
+        }
+      </div>
+      @if (updateError(); as message) {
+        <p class="error-banner" role="alert">{{ message }}</p>
+      }
+      @if (updated()) {
+        <p class="success-banner" role="status">Datos actualizados.</p>
+      }
+      <button type="submit" class="wave-btn">Guardar cambios</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Eliminar cuenta</h2>
+    <p class="hint">Se eliminarán tu cuenta y todas tus billeteras. No se puede deshacer.</p>
+    <form class="form" [formGroup]="deleteForm" (ngSubmit)="deleteAccount()" novalidate>
+      <div class="field">
+        <label for="delete-current-password">Contraseña actual</label>
+        <input
+          id="delete-current-password"
+          type="password"
+          formControlName="currentPassword"
+          autocomplete="current-password"
+        />
+        @if (deleteForm.controls.currentPassword.touched && deleteForm.controls.currentPassword.invalid) {
+          <p class="field-error">Introduce tu contraseña actual para confirmar.</p>
+        }
+      </div>
+      @if (deleteError(); as message) {
+        <p class="error-banner" role="alert">{{ message }}</p>
+      }
+      <button type="submit" class="wave-btn danger">Eliminar mi cuenta</button>
+    </form>
+  </section>
+</main>

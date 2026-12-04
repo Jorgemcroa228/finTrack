@@ -1,0 +1,61 @@
+<main class="page">
+  <h1>Mis billeteras</h1>
+
+  <section class="card">
+    @if (listError(); as message) {
+      <p class="error-banner" role="alert">{{ message }}</p>
+    }
+    @for (wallet of wallets(); track wallet.id) {
+      <div class="wallet" data-testid="wallet">
+        <span class="wallet-name">{{ wallet.name }}</span>
+
+        @if (unlocked()[wallet.id]; as detail) {
+          <span class="balance">$ {{ detail.balance | number: '1.2-2' }}</span>
+        } @else if (openId() === wallet.id) {
+          <form class="unlock" [formGroup]="unlockForm" (ngSubmit)="unlock(wallet.id)" novalidate>
+            <label class="sr-only" [for]="'unlock-' + wallet.id">Contraseña de {{ wallet.name }}</label>
+            <input
+              [id]="'unlock-' + wallet.id"
+              type="password"
+              formControlName="password"
+              placeholder="Contraseña"
+              autocomplete="off"
+            />
+            <button type="submit" class="wave-btn">Abrir</button>
+          </form>
+        } @else {
+          <button type="button" class="wave-btn" (click)="startUnlock(wallet.id)">Ver saldo</button>
+        }
+      </div>
+      @if (openId() === wallet.id && unlockError(); as message) {
+        <p class="error-banner" role="alert">{{ message }}</p>
+      }
+    } @empty {
+      <p class="hint">Todavía no tienes billeteras.</p>
+    }
+  </section>
+
+  <section class="card">
+    <h2>Nueva billetera</h2>
+    <form class="form" [formGroup]="createForm" (ngSubmit)="create()" novalidate>
+      <div class="field">
+        <label for="wallet-name">Nombre</label>
+        <input id="wallet-name" type="text" formControlName="name" />
+        @if (createForm.controls.name.touched && createForm.controls.name.invalid) {
+          <p class="field-error">Introduce un nombre (máximo 100 caracteres).</p>
+        }
+      </div>
+      <div class="field">
+        <label for="wallet-password">Contraseña de la billetera</label>
+        <input id="wallet-password" type="password" formControlName="password" autocomplete="new-password" />
+        @if (createForm.controls.password.touched && createForm.controls.password.invalid) {
+          <p class="field-error">La contraseña debe tener al menos 8 caracteres.</p>
+        }
+      </div>
+      @if (createError(); as message) {
+        <p class="error-banner" role="alert">{{ message }}</p>
+      }
+      <button type="submit" class="wave-btn">Crear billetera</button>
+    </form>
+  </section>
+</main>

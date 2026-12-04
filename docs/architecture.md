@@ -30,6 +30,9 @@
   - El login devuelve un JWT firmado (HS256, secreto en `JWT_SECRET`, expiración configurable).
   - El resto de rutas exige `Authorization: Bearer <token>`; el backend saca el
     usuario del token y filtra todos los datos por él.
+  - Roles `USER` y `ADMIN` (claim `role` del JWT). `/api/admin/**` solo para
+    `ADMIN`; el primer administrador se crea al arrancar con `ADMIN_EMAIL` y
+    `ADMIN_PASSWORD`.
 - Sin estado de sesión en el servidor (`SessionCreationPolicy.STATELESS`).
 - **CORS** habilitado solo para el origen `http://localhost:4200`.
 - Errores con formato JSON uniforme: `{ "error": "mensaje" }`.

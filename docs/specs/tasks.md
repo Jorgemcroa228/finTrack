@@ -18,7 +18,7 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
 - [x] T4. `SecurityConfig` (rutas públicas, STATELESS, CORS para
       `localhost:4200`, bean BCrypt).
       Pruebas: `SecurityConfigTest` y `PasswordEncoderTest`.
-- [ ] T5. Verificación manual: el backend arranca contra MySQL y los datos
+- [x] T5. Verificación manual: el backend arranca contra MySQL y los datos
       persisten tras reiniciar.
 
 ## Frontend
@@ -35,10 +35,10 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
       Prueba: `app.spec.ts` sigue pasando.
 
 ## Cierre
-- [ ] T10. Verificación manual de punta a punta: con ambos proyectos levantados,
+- [x] T10. Verificación manual de punta a punta: con ambos proyectos levantados,
       `http://localhost:4200` muestra "fintrack" y "API: ok".
-- [ ] T11. Marcar en `spec.md` los criterios de aceptación cumplidos:
-  - [ ] `GET http://localhost:3000/api/sunny` responde `{ "status": "ok" }` (T3)
-  - [ ] `http://localhost:4200` muestra "fintrack" (T8)
-  - [ ] La página muestra "API: ok" leyendo `/api/sunny` (T8, T10)
-  - [ ] Backend y frontend tienen pruebas unitarias y pasan (T3, T4, T7, T8)
+- [x] T11. Marcar en `spec.md` los criterios de aceptación cumplidos:
+  - [x] `GET http://localhost:3000/api/sunny` responde `{ "status": "ok" }` (T3)
+  - [x] `http://localhost:4200` muestra "fintrack" (T8)
+  - [x] La página muestra "API: ok" leyendo `/api/sunny` (T8, T10)
+  - [x] Backend y frontend tienen pruebas unitarias y pasan (T3, T4, T7, T8)

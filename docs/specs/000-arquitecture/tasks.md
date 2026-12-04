@@ -17,7 +17,7 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
 - [x] T4. `SecurityConfig` (rutas públicas, STATELESS, CORS para
       `localhost:4200`, bean BCrypt).
       Pruebas: `SecurityConfigTest` y `PasswordEncoderTest`.
-- [ ] T5. Verificación manual: el backend arranca contra MySQL y los datos
+- [x] T5. Verificación manual: el backend arranca contra MySQL y los datos
       persisten tras reiniciar.
 
 ## Frontend
@@ -33,5 +33,5 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
       Prueba: `app.spec.ts` sigue pasando.
 
 ## Cierre
-- [ ] T10. Verificación manual de punta a punta: `http://localhost:4200` muestra
+- [x] T10. Verificación manual de punta a punta: `http://localhost:4200` muestra
       "fintrack" y "API: ok". Marcar los criterios de aceptación de la spec.
