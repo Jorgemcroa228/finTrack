@@ -12,26 +12,26 @@
 ## Backend (`/backend`)
 | Tecnología | Uso |
 |------------|-----|
-| Java 21 (LTS) | Lenguaje. |
-| Spring Boot 3 | Framework de la API REST. |
+| Java 17 (LTS) | Lenguaje (la versión instalada en la máquina). |
+| Spring Boot 4.2 | Framework de la API REST. |
 | Maven (con wrapper `mvnw`) | Build y dependencias. |
-| spring-boot-starter-web | Controladores REST, JSON. |
-| spring-boot-starter-data-jpa + mysql-connector-j | Acceso a MySQL. |
+| spring-boot-starter-webmvc | Controladores REST, JSON. |
+| spring-boot-starter-data-jpa + mysql-connector-j + flyway-mysql | Acceso a MySQL y migraciones. |
 | spring-boot-starter-validation | Validación de los datos de entrada. |
 | spring-boot-starter-security | CORS, protección de rutas y `BCryptPasswordEncoder` para las contraseñas. |
-| spring-boot-starter-oauth2-resource-server | Emitir y validar JWT (HS256) sin librerías externas adicionales. |
-| spring-boot-starter-test (JUnit 5, Mockito, MockMvc) + spring-security-test | Pruebas unitarias. |
+| spring-boot-starter-security-oauth2-resource-server | Emitir y validar JWT (HS256) sin librerías externas adicionales. |
+| Starters `*-test` de Spring Boot 4 (JUnit, Mockito, MockMvc, AssertJ) | Pruebas unitarias. |
 
 Puerto: **3000** (`server.port=3000`). Prefijo de rutas: `/api`.
 
 ## Frontend (`/frontend`)
 | Tecnología | Uso |
 |------------|-----|
-| Angular (última estable, componentes standalone, sin SSR) | Framework. |
+| Angular 22 (componentes standalone, sin SSR, sin zone.js) | Framework. |
 | TypeScript | Lenguaje. |
 | Vite (vía el builder `@angular/build` del Angular CLI) | Servidor de desarrollo y build. No se configura Vite a mano. |
 | GSAP | Animaciones de la interfaz. |
-| Runner de pruebas por defecto del Angular CLI (`ng test`) | Pruebas unitarias. |
+| Vitest + jsdom (runner por defecto de Angular 22, vía `ng test`) | Pruebas unitarias. |
 
 Puerto: **4200**. URL de la API: `http://localhost:3000/api` (definida en `environment.ts`).
 
@@ -44,4 +44,4 @@ Puerto: **4200**. URL de la API: `http://localhost:3000/api` (definida en `envir
 | Pruebas frontend | `cd frontend && ng test` |
 
 ## Requisitos de la máquina
-- JDK 21, Node.js LTS, Angular CLI, MySQL 8 en `localhost:3306`.
+- JDK 17+, Node.js, Angular CLI, MySQL 8 en `localhost:3306`.

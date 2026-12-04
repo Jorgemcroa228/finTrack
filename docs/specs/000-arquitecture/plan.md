@@ -13,7 +13,7 @@ comunicándose, y el backend conectado a MySQL con datos persistentes.
   que exista `flyway_schema_history` y el esquema quede versionado desde el inicio.
 
 ## Backend
-- Crear `/backend` con Spring Boot 3, Java 21, Maven y las dependencias de
+- Crear `/backend` con Spring Boot 4.2, Java 17, Maven y las dependencias de
   `docs/tech-stack.md`.
 - `application.properties`:
   - `server.port=3000`

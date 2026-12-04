@@ -16,8 +16,10 @@ en la carpeta de la spec.
 pruebas pasan.
 
 ## Comandos
- - Backend: cd backend && npm run dev (puerto 3000)- Pruebas backend: cd backend && npm test
- - Frontend: cd frontend && npm start (puerto 4200)- Pruebas frontend: cd frontend && ng test
+ - Backend: cd backend && ./mvnw spring-boot:run (puerto 3000)
+ - Pruebas backend: cd backend && ./mvnw test
+ - Frontend: cd frontend && npm start (puerto 4200)
+ - Pruebas frontend: cd frontend && ng test
 ## Reglas
 - Toda spec debe tener pruebas unitarias.
 - No agregues dependencias sin preguntar.
