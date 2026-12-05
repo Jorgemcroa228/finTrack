@@ -18,5 +18,6 @@ describe('App', () => {
 
     expect(el.querySelector('app-navbar')).not.toBeNull();
     expect(el.querySelector('router-outlet')).not.toBeNull();
+    expect(el.querySelector('[data-testid="sky-hero"]')).not.toBeNull();
   });
 });

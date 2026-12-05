@@ -5,6 +5,8 @@
   --sky-blue-text: #075985;
   --sky-blue-dark: #0c4a6e;
   --cloud-white: #f8fafc;
+  /* Cloud-white with transparency, for the navbar once it appears. */
+  --cloud-white-glass: rgba(248, 250, 252, 0.75);
   --danger: #b91c1c;
   --radius: 12px;
 }
@@ -19,6 +21,90 @@ body {
   background: var(--cloud-white);
   color: #1e293b;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------- Sky background at the top of every page (decorative) ---------- */
+.sky-hero {
+  height: 1600px;
+  /* --sky-blue shows while the image loads or if it fails. */
+  background: var(--sky-blue) url('/sky.jpg') center / cover no-repeat;
+}
+
+/* ---------- Sky button ("Log in" / "Sign up") ----------
+   Based on "Hover me" by joe-watson-sbf (uiverse.io, swift-husky-44, MIT),
+   with light blue instead of yellow: on hover a line grows along the bottom,
+   then the fill rises and the text darkens. */
+.sky-btn {
+  position: relative;
+  isolation: isolate; /* keeps the z-index: -1 fill inside the button */
+  display: inline-block;
+  padding: 0.6em 1.2em;
+  border: none;
+  background: transparent;
+  color: var(--sky-blue-text);
+  font: inherit;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.5s ease;
+}
+
+.sky-btn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--sky-blue);
+  transition: width 0.5s ease;
+}
+
+.sky-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 100%;
+  height: 0;
+  background-color: var(--sky-blue);
+  transition: height 0.4s ease;
+}
+
+.sky-btn:hover,
+.sky-btn:focus-visible {
+  color: var(--sky-blue-dark);
+  transition-delay: 0.5s;
+}
+
+.sky-btn:hover::before,
+.sky-btn:focus-visible::before {
+  width: 100%;
+}
+
+.sky-btn:hover::after,
+.sky-btn:focus-visible::after {
+  height: 100%;
+  transition-delay: 0.4s;
+}
+
+.sky-btn:focus-visible {
+  outline: 3px solid var(--sky-blue-dark);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-btn,
+  .sky-btn::before,
+  .sky-btn::after,
+  .sky-btn:hover,
+  .sky-btn:hover::after,
+  .sky-btn:focus-visible,
+  .sky-btn:focus-visible::after {
+    transition: none;
+  }
 }
 
 /* ---------- Wave button: sky-blue text on a cloud-white box, light-blue wave on hover ---------- */
