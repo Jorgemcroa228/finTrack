@@ -1,0 +1,30 @@
+<h1>{{ title }}</h1>
+
+<section class="panel">
+  @if (editing(); as tx) {
+    <h2>Editar {{ noun }}</h2>
+    <app-transaction-form
+      [type]="type"
+      [editing]="tx"
+      [busy]="busy()"
+      (saved)="update($event)"
+      (cancelled)="editing.set(null)"
+    />
+  } @else {
+    <h2>Nuevo {{ noun }}</h2>
+    <app-transaction-form #createForm [type]="type" [busy]="busy()" (saved)="create($event)" />
+  }
+  @if (error(); as message) {
+    <p class="error-banner" role="alert">{{ message }}</p>
+  }
+</section>
+
+<section class="panel">
+  <h2>Mis {{ title.toLowerCase() }} <span class="hint">· total {{ total() | money }}</span></h2>
+  <app-transaction-list
+    [transactions]="transactions()"
+    [emptyText]="'Todavía no has registrado ' + title.toLowerCase() + '.'"
+    (edit)="editing.set($event)"
+    (remove)="remove($event)"
+  />
+</section>

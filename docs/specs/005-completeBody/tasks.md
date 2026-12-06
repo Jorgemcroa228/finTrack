@@ -1,0 +1,93 @@
+# Tasks 005 - Complete Body
+
+Spec: `spec.md`. Plan: `plan.md`.
+Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
+No pasar al siguiente módulo sin terminar y verificar el actual.
+
+## Antes de empezar
+- [ ] T0. Resolver las 10 decisiones pendientes de `spec.md` (PostgreSQL, Java 21,
+      ADMIN, billeteras, carpetas, navegación privada, dominio de Resend,
+      cuentas de despliegue, dependencias nuevas, spec 004) y ajustar `plan.md`
+      si alguna respuesta difiere de lo recomendado.
+
+## M0 - Base técnica
+- [x] T1. Propiedades nuevas en `application.properties` (`CORS_ALLOWED_ORIGIN`,
+      `server.port=${PORT:3000}`, Worker y Gemini por variables de entorno);
+      se mantienen MySQL y Java 17.
+      Prueba: `./mvnw test` pasa.
+- [x] T2. Docs: `product.md` y `backend/README.md` (variables nuevas).
+
+## M1 - Base de datos
+- [x] T3. `V4__create_categories.sql` con las 10 categorías y
+      `V5__create_transactions.sql`; entidades `Category`, `Transaction`, enum
+      `TransactionType` y repositorios (incluidas las consultas de sumas).
+      Prueba: el backend arranca y valida el esquema; `./mvnw test` pasa.
+- [x] T4. `GET /api/categories?type=`.
+      Prueba: `CategoryControllerTest`.
+
+## M2 - Autenticación
+- [ ] T5. Enlace de entrada al dashboard: **pendiente de decisión**, porque el
+      usuario pidió no modificar el frontend existente (login lleva a
+      `/wallets` y la navbar no tiene enlace a `/dashboard`).
+
+## M3 - Movimientos
+- [x] T6. Backend: `TransactionService` y `TransactionController` (CRUD,
+      validaciones, categoría del mismo tipo, 404 ajeno).
+      Pruebas: `TransactionServiceTest`, `TransactionControllerTest`.
+- [x] T7. Frontend base: modelos, `TransactionService`, `CategoryService`,
+      `MoneyPipe`.
+      Pruebas: `transaction.service.spec.ts`, `category.service.spec.ts`, `money.pipe.spec.ts`.
+- [x] T8. `AppShell` (layout privado encima del cielo, menú lateral / barra
+      inferior) y rutas `/dashboard`, `/incomes`, `/expenses`, `/assistant`.
+      Prueba: `app-shell.spec.ts`.
+- [x] T9. Componentes `TransactionForm` y `TransactionList`.
+      Pruebas: `transaction-form.spec.ts`, `transaction-list.spec.ts`.
+- [x] T10. Páginas `/incomes` y `/expenses`.
+      Pruebas: `incomes.page.spec.ts`, `expenses.page.spec.ts`.
+
+## M4 - Dashboard
+- [x] T11. Backend: `DashboardService` y `GET /api/dashboard`.
+      Pruebas: `DashboardServiceTest`, `DashboardControllerTest`.
+- [x] T12. Frontend: `CategoryBarChart` y `DashboardPage`.
+      Pruebas: `category-bar-chart.spec.ts`, `dashboard.page.spec.ts`.
+- [ ] T13. Verificación manual de M1–M4 en local (dos usuarios, datos tras reiniciar).
+      Hecho por API contra MySQL local (migraciones V4/V5, CRUD, dashboard,
+      aislamiento entre dos usuarios: 404). Falta revisarlo en el navegador.
+
+## M5 - Notificaciones
+- [ ] T14. **Pendiente de aprobar dependencias** (`wrangler`, `typescript`, `vitest`).
+      Proyecto `cloudflare-worker/` (TypeScript, Wrangler, Vitest):
+      `POST /notify`, autenticación con `WORKER_SECRET`, plantillas WELCOME y
+      NEW_EXPENSE, cliente de Resend, README.
+      Prueba: `npm test` en `cloudflare-worker/`.
+- [x] T15. Backend: eventos `UserRegisteredEvent` y `ExpenseCreatedEvent`,
+      `NotificationListener` (`AFTER_COMMIT` + `@Async`) y `NotificationClient`.
+      Pruebas: `NotificationClientTest`, `NotificationListenerTest`,
+      `AuthServiceTest` y `TransactionServiceTest` (eventos).
+- [ ] T16. Verificación manual con `wrangler dev`: llega el correo al
+      registrarse y al crear un gasto; con el Worker apagado todo se guarda igual.
+
+## M6 - Agente IA
+- [x] T17. Backend: `GeminiClient`, `AssistantTools` (`getBalance`,
+      `getExpensesByCategory`), `AssistantService` (bucle máx. 3 rondas) y
+      `POST /api/assistant/chat`.
+      Pruebas: `GeminiClientTest`, `AssistantToolsTest`, `AssistantServiceTest`,
+      `AssistantControllerTest`.
+- [x] T18. Frontend: `AssistantPage` con chat, preguntas de ejemplo, "Pensando…" y error.
+      Prueba: `assistant.page.spec.ts`.
+- [ ] T19. **Pendiente de `GEMINI_API_KEY`.** Verificación manual con clave real: las 4 preguntas de ejemplo
+      responden con las cifras del dashboard; otro usuario no ve esos datos.
+
+## M7 - Despliegue (cada paso se confirma contigo antes de ejecutarlo)
+- [ ] T20. Preparación: `environment.production.ts`, `fileReplacements`,
+      `vercel.json`, variables documentadas, `.gitignore` de secretos.
+      Prueba: `ng build` de producción y `./mvnw package` sin errores.
+- [ ] T21. Railway: proyecto, MySQL y backend con sus variables (`railway up`).
+- [ ] T22. Cloudflare: secretos y `wrangler deploy`; `WORKER_URL` en Railway.
+- [ ] T23. Vercel: `vercel --prod`; `CORS_ALLOWED_ORIGIN` en Railway con la URL de Vercel.
+- [ ] T24. `docs/deployment.md` con pasos, comandos y URLs finales.
+
+## Cierre
+- [ ] T25. `./mvnw test`, `ng test`, `npm test` (Worker) y builds sin errores.
+- [ ] T26. Verificación en producción (lista de `plan.md` → Pruebas →
+      Verificación manual) y marcar los criterios de aceptación de `spec.md`.

@@ -15,7 +15,8 @@ ingresos y gastos y saber en qué se va su dinero.
 |---|------|-------------|
 | 000 | Arquitectura | Backend y frontend arrancan, se comunican y el backend usa MySQL. |
 | 001 | Login | Navbar, registro, login con JWT, gestión de la cuenta y billeteras con contraseña. |
-| 002+ | Movimientos | Registrar, listar, editar y borrar ingresos y gastos (por definir). |
+| 002–004 | Diseño | Navbar con scroll, cielo, animación de la cartera, rediseño de Log in / Sign up (004 sin aprobar). |
+| 005 | Completar FinTrack | Ingresos y gastos por categoría, dashboard, asistente IA (Gemini), correos (Cloudflare Worker + Resend) y despliegue. |
 
 ## Fuera de alcance (por ahora)
 - Varias monedas.

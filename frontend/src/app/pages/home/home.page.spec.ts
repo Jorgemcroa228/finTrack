@@ -40,4 +40,9 @@ describe('HomePage', () => {
     );
     expect(el.querySelector('.api-status')?.textContent).toContain('API: error');
   });
+
+  it('includes the scroll animation', async () => {
+    const el = await render((url) => httpMock.expectOne(url).flush({ status: 'ok' }));
+    expect(el.querySelector('app-scroll-sequence')).not.toBeNull();
+  });
 });

@@ -15,6 +15,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 
 import com.fintrack.TestData;
@@ -22,6 +23,7 @@ import com.fintrack.auth.AuthDtos.AuthResponse;
 import com.fintrack.auth.AuthDtos.LoginRequest;
 import com.fintrack.auth.AuthDtos.RegisterRequest;
 import com.fintrack.common.ApiException;
+import com.fintrack.notification.UserRegisteredEvent;
 import com.fintrack.user.Role;
 import com.fintrack.user.User;
 import com.fintrack.user.UserRepository;
@@ -33,12 +35,14 @@ class AuthServiceTest {
     private UserRepository users;
     @Mock
     private TokenService tokens;
+    @Mock
+    private ApplicationEventPublisher events;
 
     private AuthService service;
 
     @BeforeEach
     void setUp() {
-        service = new AuthService(users, TestData.ENCODER, tokens);
+        service = new AuthService(users, TestData.ENCODER, tokens, events);
     }
 
     @Test
@@ -96,5 +100,16 @@ class AuthServiceTest {
                 assertThat(ex.getStatus()).isEqualTo(HttpStatus.UNAUTHORIZED);
                 assertThat(ex.getMessage()).isEqualTo(AuthService.INVALID_CREDENTIALS);
             });
+    }
+
+    @Test
+    void registerPublishesTheWelcomeEmailEvent() {
+        when(users.existsByEmail("ana@mail.com")).thenReturn(false);
+        when(users.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(tokens.issue(any())).thenReturn("token");
+
+        service.register(new RegisterRequest("Ana", "ana@mail.com", "password1"));
+
+        verify(events).publishEvent(new UserRegisteredEvent("ana@mail.com", "Ana"));
     }
 }

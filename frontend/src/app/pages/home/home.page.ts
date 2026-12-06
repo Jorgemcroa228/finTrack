@@ -2,9 +2,11 @@ import { Component, ElementRef, afterNextRender, inject, signal, viewChild } fro
 import { gsap } from 'gsap';
 
 import { ApiService } from '../../core/api.service';
+import { ScrollSequence } from './scroll-sequence/scroll-sequence';
 
 @Component({
   selector: 'app-home-page',
+  imports: [ScrollSequence],
   templateUrl: './home.page.html',
   styleUrl: './home.page.css',
 })

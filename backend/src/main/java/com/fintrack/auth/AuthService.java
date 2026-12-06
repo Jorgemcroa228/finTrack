@@ -1,5 +1,6 @@
 package com.fintrack.auth;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -9,6 +10,7 @@ import com.fintrack.auth.AuthDtos.LoginRequest;
 import com.fintrack.auth.AuthDtos.RegisterRequest;
 import com.fintrack.common.ApiException;
 import com.fintrack.common.Emails;
+import com.fintrack.notification.UserRegisteredEvent;
 import com.fintrack.user.Role;
 import com.fintrack.user.User;
 import com.fintrack.user.UserRepository;
@@ -22,13 +24,16 @@ public class AuthService {
     private final UserRepository users;
     private final PasswordEncoder encoder;
     private final TokenService tokens;
+    private final ApplicationEventPublisher events;
     /** Compared against when the email does not exist, so both failures take about the same time. */
     private final String dummyHash;
 
-    public AuthService(UserRepository users, PasswordEncoder encoder, TokenService tokens) {
+    public AuthService(UserRepository users, PasswordEncoder encoder, TokenService tokens,
+            ApplicationEventPublisher events) {
         this.users = users;
         this.encoder = encoder;
         this.tokens = tokens;
+        this.events = events;
         this.dummyHash = encoder.encode("fintrack-dummy-password");
     }
 
@@ -40,6 +45,8 @@ public class AuthService {
         }
         // Sign up always creates a USER; roles are only changed by an administrator.
         User user = users.save(new User(request.name().trim(), email, encoder.encode(request.password()), Role.USER));
+        // Welcome email, sent after the commit (spec 005, M5).
+        events.publishEvent(new UserRegisteredEvent(user.getEmail(), user.getName()));
         return response(user);
     }
 

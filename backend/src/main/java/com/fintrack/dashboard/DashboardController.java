@@ -1,0 +1,26 @@
+package com.fintrack.dashboard;
+
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.fintrack.common.CurrentUser;
+import com.fintrack.dashboard.DashboardDtos.DashboardResponse;
+
+@RestController
+@RequestMapping("/api/dashboard")
+public class DashboardController {
+
+    private final DashboardService service;
+
+    public DashboardController(DashboardService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public DashboardResponse summary(@AuthenticationPrincipal Jwt jwt) {
+        return service.summary(CurrentUser.id(jwt));
+    }
+}

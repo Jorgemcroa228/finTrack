@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+/*
+ * Laid over the sky band: starts at the top of the page and is as tall as the
+ * sky, so the animation runs from the first scroll until the sky ends.
+ * Absolute positioning keeps it out of the flow (the sky already takes the space).
+ */
+.scroll-sequence {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1; /* above the sky, below the navbar (100) */
+  height: var(--sky-hero-height);
+}
+
+/* Stays on screen while the section scrolls; the wallet sits centred on the sky. */
+.stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+}
+
+canvas {
+  display: block;
+  width: min(90vw, 1100px, calc((100vh - 6rem) * 16 / 9));
+  aspect-ratio: 16 / 9;
+}

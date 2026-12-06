@@ -1,0 +1,35 @@
+/* Shared look of the finance pages (dashboard, incomes, expenses, assistant). */
+:host {
+  display: grid;
+  gap: 1.25rem;
+}
+
+h1 {
+  margin: 0;
+  color: var(--sky-blue-dark);
+  font-size: 1.9rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  color: var(--sky-blue-dark);
+  font-size: 1.15rem;
+}
+
+.panel {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 10px 30px -15px rgba(12, 74, 110, 0.5);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

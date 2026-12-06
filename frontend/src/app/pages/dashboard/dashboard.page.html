@@ -1,0 +1,41 @@
+<h1>Dashboard</h1>
+
+@if (error(); as message) {
+  <p class="error-banner panel" role="alert">{{ message }}</p>
+}
+
+@if (summary(); as s) {
+  <section class="totals" aria-label="Resumen">
+    <div class="panel total" data-testid="total-income">
+      <span class="label">Ingresos</span>
+      <span class="value income">{{ s.totalIncome | money }}</span>
+    </div>
+    <div class="panel total" data-testid="total-expense">
+      <span class="label">Gastos</span>
+      <span class="value expense">{{ s.totalExpense | money }}</span>
+    </div>
+    <div class="panel total" data-testid="balance">
+      <span class="label">Balance disponible</span>
+      <span class="value" [class.negative]="s.balance < 0">{{ s.balance | money }}</span>
+    </div>
+  </section>
+
+  <div class="columns">
+    <section class="panel">
+      <h2>Últimos movimientos</h2>
+      <app-transaction-list
+        [transactions]="s.recent"
+        [actions]="false"
+        emptyText="Aún no tienes movimientos. Empieza registrando un ingreso o un gasto."
+      />
+      <p class="shortcuts"><a routerLink="/incomes">Agregar ingreso</a> · <a routerLink="/expenses">Agregar gasto</a></p>
+    </section>
+
+    <section class="panel">
+      <h2>Gastos por categoría</h2>
+      <app-category-bar-chart [data]="s.expensesByCategory" />
+    </section>
+  </div>
+} @else if (!error()) {
+  <p class="panel hint">Cargando…</p>
+}

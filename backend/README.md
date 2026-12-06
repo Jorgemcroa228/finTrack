@@ -26,6 +26,12 @@ El esquema (tablas) lo crea Flyway al arrancar, con los archivos de
 | `JWT_EXPIRATION_MINUTES` | `60` | Minutos que dura una sesión |
 | `ADMIN_EMAIL` | (vacío) | Correo del primer administrador |
 | `ADMIN_PASSWORD` | (vacío) | Contraseña del primer administrador (mínimo 8 caracteres) |
+| `PORT` | `3000` | Puerto HTTP (Railway lo asigna en producción) |
+| `CORS_ALLOWED_ORIGIN` | `http://localhost:4200` | Origen del frontend permitido por CORS |
+| `WORKER_URL` | (vacío) | URL del Cloudflare Worker de correos. Vacío = los correos solo se escriben en el log |
+| `WORKER_SECRET` | (vacío) | Secreto compartido con el Worker (cabecera `Authorization: Bearer`) |
+| `GEMINI_API_KEY` | (vacío) | Clave de Gemini (Google AI Studio). Sin ella el asistente responde 503 |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | Modelo de Gemini usado por el asistente |
 
 ### Primer administrador
 Al arrancar, si **no existe ningún administrador** y están definidas
@@ -41,6 +47,19 @@ $env:JWT_SECRET = "una-frase-secreta-larga-de-al-menos-32-caracteres"
 $env:ADMIN_EMAIL = "admin@fintrack.local"     # solo la primera vez
 $env:ADMIN_PASSWORD = "clave-del-admin"       # solo la primera vez
 ```
+
+## Ingresos, gastos, dashboard y asistente (spec 005)
+- `GET /api/categories?type=INCOME|EXPENSE`: categorías predeterminadas
+  (las crea la migración `V4`).
+- `GET|POST /api/transactions`, `PUT|DELETE /api/transactions/{id}`: ingresos y
+  gastos del usuario del token (`?type=` obligatorio al listar; `from`/`to` opcionales).
+- `GET /api/dashboard`: total de ingresos, total de gastos, balance, 5 últimos
+  movimientos y gastos por categoría.
+- `POST /api/assistant/chat` `{ message, history }`: asistente con Gemini y las
+  herramientas `getBalance` y `getExpensesByCategory`, siempre sobre los datos
+  del usuario del token.
+- Al registrarse y al crear un gasto se pide un correo al Worker después de
+  guardar (en segundo plano); si falla, solo queda en el log.
 
 ## Comandos
 - Levantar: `./mvnw spring-boot:run` (Windows: `mvnw.cmd spring-boot:run`)

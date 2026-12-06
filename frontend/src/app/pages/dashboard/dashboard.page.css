@@ -1,0 +1,48 @@
+.totals {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.total {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.label {
+  color: #475569;
+  font-weight: 600;
+}
+
+.value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--sky-blue-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.value.income {
+  color: #15803d;
+}
+
+.value.expense,
+.value.negative {
+  color: var(--danger);
+}
+
+.columns {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  align-items: start;
+}
+
+.shortcuts {
+  margin: 1rem 0 0;
+}
+
+.shortcuts a {
+  color: var(--sky-blue-text);
+  font-weight: 600;
+}

@@ -1,0 +1,46 @@
+<h1>Asistente</h1>
+
+<section class="panel chat">
+  <p class="hint intro">
+    Pregúntame por tus finanzas. Solo consulto tus propios datos y no puedo crear, editar ni borrar movimientos.
+  </p>
+
+  <div class="log" #log aria-live="polite">
+    @for (m of messages(); track $index) {
+      <div class="bubble" [class.user]="m.role === 'user'" data-testid="message">
+        <p>{{ m.text }}</p>
+        @if (m.tools?.length) {
+          <span class="tools">Consultado: {{ m.tools!.join(', ') }}</span>
+        }
+      </div>
+    } @empty {
+      <div class="examples">
+        @for (q of examples; track q) {
+          <button type="button" class="chip" (click)="send(q)">{{ q }}</button>
+        }
+      </div>
+    }
+    @if (thinking()) {
+      <p class="hint thinking" role="status">Pensando…</p>
+    }
+  </div>
+
+  @if (error(); as message) {
+    <p class="error-banner" role="alert">{{ message }}</p>
+  }
+
+  <form class="composer" (ngSubmit)="send()">
+    <label class="sr-only" for="assistant-message">Tu pregunta</label>
+    <input
+      id="assistant-message"
+      name="message"
+      type="text"
+      maxlength="500"
+      autocomplete="off"
+      placeholder="Escribe tu pregunta…"
+      [(ngModel)]="draft"
+      [disabled]="thinking()"
+    />
+    <button type="submit" class="wave-btn" [disabled]="thinking() || !draft.trim()">Enviar</button>
+  </form>
+</section>
