@@ -5,6 +5,7 @@ import { Router, provideRouter } from '@angular/router';
 
 import { API, sessionToken, submitForm, typeInto } from '../../../testing/test-helpers';
 import { AuthService } from '../../core/auth/auth.service';
+import { AUTH_BG_CLASS } from '../../shared/auth-background';
 import { LoginPage } from './login.page';
 
 describe('LoginPage', () => {
@@ -63,5 +64,17 @@ describe('LoginPage', () => {
 
     expect(el.querySelector('[role="alert"]')?.textContent).toContain('Correo o contraseña incorrectos');
     expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('uses the blue liquid glass box and the wave fill button (spec 006)', () => {
+    expect(el.querySelector('form')?.classList).toContain('liquid-glass');
+    expect(el.querySelector('button[type="submit"]')?.classList).toContain('wave-fill-btn');
+  });
+
+  it('shows the network background on <body> only while the page is open', () => {
+    expect(document.body.classList).toContain(AUTH_BG_CLASS);
+
+    fixture.destroy();
+    expect(document.body.classList).not.toContain(AUTH_BG_CLASS);
   });
 });

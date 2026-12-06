@@ -1,7 +1,5 @@
-import { Component, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
-import { gsap } from 'gsap';
+import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
 
-import { ApiService } from '../../core/api.service';
 import { ScrollSequence } from './scroll-sequence/scroll-sequence';
 
 @Component({
@@ -11,25 +9,30 @@ import { ScrollSequence } from './scroll-sequence/scroll-sequence';
   styleUrl: './home.page.css',
 })
 export class HomePage {
-  private readonly api = inject(ApiService);
-  private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');
+  private readonly tagline = viewChild.required<ElementRef<HTMLElement>>('tagline');
 
-  protected readonly apiStatus = signal('...');
+  /** True once the tagline has reached the screen; it then slides in from the right (spec 007). */
+  protected readonly visible = signal(false);
 
   constructor() {
-    this.api.getSunny().subscribe({
-      next: (res) => this.apiStatus.set(res.status),
-      error: () => this.apiStatus.set('error'),
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+        this.visible.set(true);
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            this.visible.set(true);
+            observer.disconnect(); // only once
+          }
+        },
+        { threshold: 0.3 },
+      );
+      observer.observe(this.tagline().nativeElement);
+      destroyRef.onDestroy(() => observer.disconnect());
     });
-
-    afterNextRender(() => this.animateTitle());
-  }
-
-  private animateTitle(): void {
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    if (reducedMotion) {
-      return;
-    }
-    gsap.from(this.title().nativeElement, { opacity: 0, y: 12, duration: 0.4, ease: 'power2.out' });
   }
 }

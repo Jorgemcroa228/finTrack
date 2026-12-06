@@ -18,7 +18,11 @@ describe('App', () => {
 
     expect(el.querySelector('app-navbar')).not.toBeNull();
     expect(el.querySelector('router-outlet')).not.toBeNull();
+    // Footer on every page, after the routed content (spec 007).
+    expect(el.querySelector('router-outlet + app-footer')).not.toBeNull();
     // The sky band belongs to the home page only, not to the shell.
     expect(el.querySelector('[data-testid="sky-hero"]')).toBeNull();
+    // The network background belongs to /login and /signup only (spec 006).
+    expect(document.body.classList).not.toContain('has-auth-bg');
   });
 });

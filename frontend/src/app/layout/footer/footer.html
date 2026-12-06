@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="cols">
+    <div class="brand-col">
+      <a routerLink="/" class="brand">fintrack</a>
+      <p>Sistema de gestión de gastos personales.</p>
+      <p class="trust">Tus datos son solo tuyos: nadie más puede verlos.</p>
+    </div>
+
+    <nav aria-labelledby="footer-sections">
+      <h2 id="footer-sections">Secciones</h2>
+      <ul>
+        @for (link of isLoggedIn() ? userLinks : guestLinks; track link.path) {
+          <li><a [routerLink]="link.path">{{ link.label }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h2>Lo que ofrece</h2>
+      <ul class="features">
+        @for (feature of features; track feature) {
+          <li>{{ feature }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <p class="copy">© {{ year }} FinTrack</p>
+</footer>

@@ -1,5 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 
@@ -7,12 +8,23 @@ import { sessionToken } from '../../../testing/test-helpers';
 import { AuthService } from '../../core/auth/auth.service';
 import { Navbar } from './navbar';
 
+@Component({ template: '' })
+class Stub {}
+
 describe('Navbar', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
       imports: [Navbar],
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideRouter([
+          { path: 'login', component: Stub },
+          { path: 'signup', component: Stub },
+          { path: 'wallets', component: Stub },
+        ]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
     });
   });
 
@@ -114,6 +126,23 @@ describe('Navbar', () => {
       expect(isShown(el)).toBe(true);
 
       await scrollTo(fixture, 100);
+      expect(isHidden(el)).toBe(true);
+    });
+
+    it('is visible from the top on /login and /signup, without scrolling (spec 006)', async () => {
+      setScroll(0);
+      const router = TestBed.inject(Router);
+      const fixture = TestBed.createComponent(Navbar);
+      const el = fixture.nativeElement as HTMLElement;
+
+      for (const path of ['/login', '/signup']) {
+        await router.navigateByUrl(path);
+        await fixture.whenStable();
+        expect(isShown(el)).toBe(true);
+      }
+
+      await router.navigateByUrl('/wallets');
+      await fixture.whenStable();
       expect(isHidden(el)).toBe(true);
     });
 

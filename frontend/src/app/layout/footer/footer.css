@@ -1,0 +1,79 @@
+.site-footer {
+  position: relative; /* stays above page backgrounds such as the network image */
+  z-index: 1;
+  margin-top: 3rem;
+  padding: 2.5rem clamp(1.5rem, 6vw, 5rem) 1.5rem;
+  background: var(--sky-blue-dark);
+  color: #fff;
+}
+
+.cols {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.brand {
+  font-size: 2rem;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+
+p {
+  margin: 0.5rem 0 0;
+}
+
+.trust {
+  color: var(--sky-blue-light);
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--sky-blue-light);
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+a {
+  color: #fff;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--sky-blue-light);
+  outline-offset: 3px;
+}
+
+.copy {
+  max-width: 1100px;
+  margin: 2rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--sky-blue-light);
+  font-size: 0.95rem;
+}
+
+/* Private pages on mobile have a fixed bottom menu: leave room so it does not cover the footer. */
+@media (max-width: 720px) {
+  .site-footer {
+    padding-bottom: 4.5rem;
+  }
+}

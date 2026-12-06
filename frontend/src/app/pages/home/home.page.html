@@ -1,7 +1,11 @@
 <!-- Sky background: only on the home page (spec 002). -->
 <div class="sky-hero" data-testid="sky-hero" aria-hidden="true"></div>
-<main class="home">
-  <h1 #title>fintrack</h1>
-  <p class="api-status">API: {{ apiStatus() }}</p>
-</main>
+
+<!-- Brand message after the sky (spec 007): slides in from right to left. -->
+<section class="tagline" #tagline [class.is-visible]="visible()" aria-labelledby="tagline-title">
+  <h1 id="tagline-title" class="tagline-title">Toma el control de tus finanzas.</h1>
+  <span class="tagline-accent" aria-hidden="true"></span>
+  <p class="tagline-text">Pequeños registros, grandes logros.</p>
+</section>
+
 <app-scroll-sequence />

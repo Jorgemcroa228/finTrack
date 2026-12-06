@@ -4,50 +4,117 @@ import { TestBed } from '@angular/core/testing';
 
 import { HomePage } from './home.page';
 
-describe('HomePage', () => {
-  let httpMock: HttpTestingController;
+/** jsdom has no IntersectionObserver: this one lets the test fire it by hand. */
+class FakeObserver {
+  static last: FakeObserver | null = null;
+  disconnected = false;
+  observed: Element[] = [];
+  constructor(private readonly callback: IntersectionObserverCallback) {
+    FakeObserver.last = this;
+  }
+  observe(el: Element): void {
+    this.observed.push(el);
+  }
+  disconnect(): void {
+    this.disconnected = true;
+  }
+  fire(isIntersecting: boolean): void {
+    this.callback([{ isIntersecting } as IntersectionObserverEntry], this as unknown as IntersectionObserver);
+  }
+}
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
+describe('HomePage', () => {
+  let http: HttpTestingController;
+
+  beforeEach(() => {
+    FakeObserver.last = null;
+    TestBed.configureTestingModule({
       imports: [HomePage],
       providers: [provideHttpClient(), provideHttpClientTesting()],
-    }).compileComponents();
-    httpMock = TestBed.inject(HttpTestingController);
+    });
+    http = TestBed.inject(HttpTestingController);
   });
 
-  afterEach(() => httpMock.verify());
+  afterEach(() => {
+    http.verify(); // no request at all: the page no longer calls /api/sunny
+    vi.unstubAllGlobals();
+  });
 
-  async function render(respond: (url: string) => void) {
+  async function render() {
     const fixture = TestBed.createComponent(HomePage);
-    respond('http://localhost:3000/api/sunny');
     await fixture.whenStable();
-    return fixture.nativeElement as HTMLElement;
+    return { fixture, el: fixture.nativeElement as HTMLElement };
   }
 
-  it('shows the text "fintrack"', async () => {
-    const el = await render((url) => httpMock.expectOne(url).flush({ status: 'ok' }));
-    expect(el.querySelector('h1')?.textContent).toContain('fintrack');
+  const tagline = (el: HTMLElement) => el.querySelector('.tagline') as HTMLElement;
+
+  it('no longer shows "fintrack" nor "API:" and does not call /api/sunny', async () => {
+    const { el } = await render();
+
+    expect(el.textContent).not.toContain('API:');
+    expect(el.querySelector('.api-status')).toBeNull();
+    expect(el.querySelector('h1')?.textContent).not.toContain('fintrack');
   });
 
-  it('shows the sky background band', async () => {
-    const el = await render((url) => httpMock.expectOne(url).flush({ status: 'ok' }));
+  it('shows the brand title and paragraph', async () => {
+    const { el } = await render();
+
+    expect(el.querySelector('h1')?.textContent?.trim()).toBe('Toma el control de tus finanzas.');
+    expect(el.querySelector('.tagline-text')?.textContent?.trim()).toBe('Pequeños registros, grandes logros.');
+  });
+
+  it('keeps the sky band and the wallet animation', async () => {
+    const { el } = await render();
+
     expect(el.querySelector('[data-testid="sky-hero"]')).not.toBeNull();
-  });
-
-  it('shows "API: ok" when /api/sunny answers ok', async () => {
-    const el = await render((url) => httpMock.expectOne(url).flush({ status: 'ok' }));
-    expect(el.querySelector('.api-status')?.textContent).toContain('API: ok');
-  });
-
-  it('shows "API: error" when /api/sunny fails', async () => {
-    const el = await render((url) =>
-      httpMock.expectOne(url).flush('down', { status: 500, statusText: 'Server Error' }),
-    );
-    expect(el.querySelector('.api-status')?.textContent).toContain('API: error');
-  });
-
-  it('includes the scroll animation', async () => {
-    const el = await render((url) => httpMock.expectOne(url).flush({ status: 'ok' }));
     expect(el.querySelector('app-scroll-sequence')).not.toBeNull();
+  });
+
+  it('slides in only when the tagline reaches the screen, once', async () => {
+    vi.stubGlobal('IntersectionObserver', FakeObserver);
+    const { fixture, el } = await render();
+
+    expect(FakeObserver.last?.observed).toEqual([tagline(el)]);
+    expect(tagline(el).classList).not.toContain('is-visible');
+
+    FakeObserver.last!.fire(false);
+    await fixture.whenStable();
+    expect(tagline(el).classList).not.toContain('is-visible');
+
+    FakeObserver.last!.fire(true);
+    await fixture.whenStable();
+    expect(tagline(el).classList).toContain('is-visible');
+    expect(FakeObserver.last!.disconnected).toBe(true);
+  });
+
+  it('is visible from the start with reduced motion', async () => {
+    vi.stubGlobal('IntersectionObserver', FakeObserver);
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      value: (query: string) => ({ matches: query.includes('reduce') }),
+    });
+    try {
+      const { el } = await render();
+
+      expect(tagline(el).classList).toContain('is-visible');
+      expect(FakeObserver.last).toBeNull();
+    } finally {
+      delete (window as { matchMedia?: unknown }).matchMedia;
+    }
+  });
+
+  it('is visible from the start without IntersectionObserver', async () => {
+    vi.stubGlobal('IntersectionObserver', undefined);
+    const { el } = await render();
+
+    expect(tagline(el).classList).toContain('is-visible');
+  });
+
+  it('disconnects the observer when the page is destroyed', async () => {
+    vi.stubGlobal('IntersectionObserver', FakeObserver);
+    const { fixture } = await render();
+
+    fixture.destroy();
+    expect(FakeObserver.last!.disconnected).toBe(true);
   });
 });

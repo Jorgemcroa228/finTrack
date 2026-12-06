@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 
 import { apiErrorMessage } from '../../core/api-error';
 import { AuthService } from '../../core/auth/auth.service';
+import { useAuthBackground } from '../../shared/auth-background';
 
 @Component({
   selector: 'app-login-page',
@@ -11,6 +12,11 @@ import { AuthService } from '../../core/auth/auth.service';
   templateUrl: './login.page.html',
 })
 export class LoginPage {
+  constructor() {
+    // Blue network background on <body> while this page is open (spec 006).
+    useAuthBackground();
+  }
+
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
