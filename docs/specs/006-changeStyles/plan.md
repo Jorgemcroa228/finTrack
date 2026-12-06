@@ -112,8 +112,9 @@ plantillas que los usan.
   `margin: 6rem clamp(1rem, 6vw, 6rem) 2rem auto` → pegado a la derecha.
 - `.liquid-glass`: fondo `rgba(12, 74, 110, 0.74)` = color del footer
   (`--sky-blue-dark`) transparente (0,74 es el mínimo para que el texto blanco
-  tenga ≥ 4,5:1 sobre la zona blanca de la imagen: 4,71) y sombra
-  `0 24px 60px -12px rgba(12, 74, 110, 0.6)` del mismo color,
+  tenga ≥ 4,5:1 sobre la zona blanca de la imagen: 4,71) y sombra **pequeña y
+  profunda** `0 6px 14px -2px rgba(4, 30, 46, 0.85)` (tono más oscuro del color
+  del footer, pegada a la caja),
   `backdrop-filter: blur(16px) saturate(160%)`, texto blanco, borde
   `rgba(255, 255, 255, 0.28)` y reflejo más suave.
   - Campos: fondo `rgba(255, 255, 255, 0.92)`, texto `#0b1b5c`; foco con anillo celeste.

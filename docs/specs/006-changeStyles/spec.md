@@ -71,7 +71,8 @@ API, las validaciones ni el comportamiento de los formularios (spec 001).
 - El formulario va al **lado derecho** de la ventana (primero se pidió a la
   izquierda y luego se cambió); en móvil ocupa el ancho disponible.
 - La caja es un vidrio del **mismo color que el footer** (`#0c4a6e`),
-  **transparente**, con un **box-shadow del mismo color**. Es tan transparente
+  **transparente**, con un **box-shadow pequeño y de color profundo** (un tono
+  más oscuro del azul del footer). Es tan transparente
   como permite que el texto blanco se siga leyendo (contraste ≥ 4,5:1 incluso
   sobre la parte blanca de la imagen): los
   textos y etiquetas son blancos, los campos claros con texto azul oscuro y los
