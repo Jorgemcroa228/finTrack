@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 /**
- * Layout of the finance pages (spec 005). It sits over the sky band, like the
- * wallet animation, and has its own menu so the existing navbar is untouched.
+ * Layout of the finance pages (spec 005), with its own menu so the existing
+ * navbar is untouched. The sky band is only on the home page.
  */
 @Component({
   selector: 'app-app-shell',

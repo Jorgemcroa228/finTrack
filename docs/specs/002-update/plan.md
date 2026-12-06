@@ -11,7 +11,7 @@ GSAP no hace falta.
 |---------|--------|
 | `frontend/public/sky.jpg` | Imagen nueva (la aporta el usuario) |
 | `frontend/src/styles.css` | Variables nuevas, clase `.sky-btn`, clase `.sky-hero` |
-| `frontend/src/app/app.html` | Banda `.sky-hero` arriba del `<router-outlet>` |
+| `frontend/src/app/pages/home/home.page.html` | Banda `.sky-hero` arriba de la página de inicio (solo en `/`) |
 | `frontend/src/app/layout/navbar/navbar.ts` | Signal `visible` según el scroll |
 | `frontend/src/app/layout/navbar/navbar.html` | Clase `is-visible`, `inert` y `.sky-btn` en "Log in" / "Sign up" |
 | `frontend/src/app/layout/navbar/navbar.css` | Navbar fija, oculta por defecto, fondo blanco transparente |
@@ -80,7 +80,8 @@ GSAP no hace falta.
 
 ## Imagen de fondo (`.sky-hero`)
 - `sky.jpg` va en `frontend/public/`, así que se sirve en `/sky.jpg`.
-- En `app.html`, entre la navbar y las páginas:
+- Solo en la página de inicio: al principio de `home.page.html` (antes estaba en
+  `app.html` para todas las páginas; se movió a petición del usuario):
   ```html
   <app-navbar />
   <div class="sky-hero" data-testid="sky-hero" aria-hidden="true"></div>
@@ -95,8 +96,7 @@ GSAP no hace falta.
   ```
   - `--sky-blue` de fondo por si la imagen tarda o no carga.
   - Es decorativa (`aria-hidden`), por eso va como fondo CSS y no como `<img>`.
-- Va arriba de **todas** las páginas (si la respuesta a la pregunta abierta 3
-  es "solo inicio", se mueve a `home.page.html`).
+- Va **solo en la página de inicio** (pregunta abierta 3 resuelta).
 
 ## Variables CSS nuevas (`styles.css`)
 | Variable | Valor | Uso |
@@ -118,7 +118,8 @@ lanzan `window.dispatchEvent(new Event('scroll'))`. Se restaura en `afterEach`.
   - sin sesión, "Log in" y "Sign up" tienen la clase `sky-btn` (y no `wave-btn`);
   - con sesión, "Log out" sigue con `wave-btn`.
 - `navbar.spec.ts` (existentes): siguen pasando (textos, sesión, admin, logout).
-- `app.spec.ts`: el shell muestra la banda `[data-testid="sky-hero"]`.
+- `home.page.spec.ts`: la página de inicio muestra la banda `[data-testid="sky-hero"]`;
+  `app.spec.ts`: el shell ya no la tiene.
 
 jsdom no calcula estilos reales (opacidad, imagen, animaciones); eso se
 comprueba en la verificación manual.

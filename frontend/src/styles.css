@@ -27,7 +27,7 @@ body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* ---------- Sky background at the top of every page (decorative) ---------- */
+/* ---------- Sky background at the top of the home page only (decorative) ---------- */
 .sky-hero {
   height: var(--sky-hero-height);
   /* --sky-blue shows while the image loads or if it fails. */

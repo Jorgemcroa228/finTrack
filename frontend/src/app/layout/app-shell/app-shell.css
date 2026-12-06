@@ -1,10 +1,4 @@
-/* Laid over the sky band from the top of the page (out of the normal flow). */
 .shell {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1; /* above the sky, below the navbar */
   display: grid;
   grid-template-columns: 13rem minmax(0, 1fr);
   gap: 1.5rem;

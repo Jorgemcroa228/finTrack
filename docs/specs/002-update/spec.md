@@ -47,7 +47,7 @@ Es un cambio solo de frontend: no toca el backend ni la base de datos.
   - Sustituyen al efecto de ola de la spec 001 solo en estos dos botones.
   - Si el sistema pide reducir movimiento, no hay animación: solo cambia el color.
 - **Imagen de fondo**
-  - `sky.jpg` se muestra arriba de la página, con **1600px de alto** y todo el
+  - `sky.jpg` se muestra solo en la página de inicio (`/`), arriba, con **1600px de alto** y todo el
     ancho de la pantalla.
   - El contenido que quede encima de la imagen se sigue leyendo bien.
 - Se mantienen los colores **sky-blue** y **cloud-white** de la spec 001.
@@ -59,7 +59,7 @@ Es un cambio solo de frontend: no toca el backend ni la base de datos.
 - [ ] "Log in" y "Sign up" tienen el diseño del botón "Hover me" de
       joe-watson-sbf, en azul claro en vez de amarillo.
 - [ ] Con "reducir movimiento" activado, los botones no se animan.
-- [ ] `sky.jpg` aparece arriba de la página con 1600px de alto.
+- [ ] `sky.jpg` aparece arriba de la página de inicio con 1600px de alto; las demás páginas no lo tienen.
 - [ ] Las pruebas unitarias del frontend pasan, incluidas las nuevas de la
       navbar, los botones y la imagen.
 
@@ -73,8 +73,7 @@ Es un cambio solo de frontend: no toca el backend ni la base de datos.
    joe-watson-sbf (código tomado del repositorio público `uiverse-io/galaxy`,
    licencia MIT). Al pasar el mouse crece una línea abajo, sube el relleno y el
    texto se oscurece; el amarillo `#ffc506` pasa a `--sky-blue`.
-3. **`sky.jpg`:** copiada desde `Descargas` a `frontend/public/sky.jpg`.
-   ¿Va arriba de todas las páginas o solo en la página de inicio (`/`)?
-   *Mientras no se responda, está en todas.*
+3. ~~`sky.jpg` en todas las páginas o solo en inicio~~ → Resuelto: **solo en la
+   página de inicio (`/`)**; el resto de páginas no tiene el cielo.
 4. **Número de spec:** `docs/product.md` y la spec 001 reservan la 002 para
    movimientos (depositar y retirar). ¿Pasan los movimientos a la 003?
