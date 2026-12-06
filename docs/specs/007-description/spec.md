@@ -41,6 +41,13 @@ Es un cambio solo de frontend. No cambia el backend ni la API.
   - el bloque ocupa buena parte de la pantalla, con aire alrededor;
   - en móvil el título se reduce para que quepa sin cortar palabras.
 
+### Navbar en la página de inicio
+- En la página de inicio (`/`) la navbar aparece al bajar **1100px** (en vez de
+  los 300px de la spec 002), cuando ya pasó buena parte del cielo. Al volver a
+  subir por encima de 1100px se oculta.
+- En el resto de páginas sigue apareciendo a los 300px, y en `/login` y
+  `/signup` se ve desde arriba (spec 006).
+
 ### Footer (todas las páginas)
 - Aparece al final de **todas** las páginas: inicio, Log in, Sign up,
   billeteras, cuenta, admin, dashboard, ingresos, gastos y asistente.
@@ -64,6 +71,8 @@ Es un cambio solo de frontend. No cambia el backend ni la API.
       registros, grandes logros.", que entran de derecha a izquierda al llegar a
       la pantalla (título primero, párrafo después).
 - [ ] Con "reducir movimiento" el texto aparece sin desplazarse.
+- [ ] En la página de inicio la navbar aparece al bajar 1100px; en las demás,
+      a los 300px.
 - [ ] Todas las páginas tienen el footer con marca, secciones, lo que ofrece,
       el mensaje de confianza y el año actual.
 - [ ] Los enlaces del footer cambian según haya o no sesión.

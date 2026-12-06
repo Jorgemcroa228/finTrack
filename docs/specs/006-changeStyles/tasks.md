@@ -47,6 +47,12 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
       Prueba: `navbar.spec.ts` (visible en `/login` y `/signup` sin scroll,
       oculta en `/wallets`).
 
+- [x] T10. Formulario a la derecha (antes a la izquierda), vidrio azul oscuro
+      con el color del footer transparente (`rgba(12, 74, 110, 0.74)`) y sombra
+      del mismo color (texto
+      blanco, campos claros, errores en rojo claro) y botones centrados.
+      Prueba: `ng test` sigue pasando (cambio solo de CSS) y `ng build` sin errores.
+
 ## Cierre
 - [x] T6. Ejecutar `ng test` completo y `ng build` sin errores.
 - [ ] T7. Verificación manual en el navegador (lista de `plan.md` → Pruebas →

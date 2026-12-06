@@ -28,6 +28,11 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
       inferior móvil de las páginas privadas.
       Prueba: `app.spec.ts` (el shell incluye el footer).
 
+## Navbar
+- [x] T7. En la página de inicio la navbar aparece a los 1100px de scroll
+      (`HOME_SHOW_AFTER_PX`); el resto de páginas sigue en 300px.
+      Prueba: `navbar.spec.ts` (inicio: oculta en 1099, visible en 1100).
+
 ## Cierre
 - [x] T5. Ejecutar `ng test` completo y `ng build` sin errores.
 - [ ] T6. Verificación manual en el navegador (lista de `plan.md` → Pruebas →

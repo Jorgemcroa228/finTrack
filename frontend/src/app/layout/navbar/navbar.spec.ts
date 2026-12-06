@@ -18,6 +18,7 @@ describe('Navbar', () => {
       imports: [Navbar],
       providers: [
         provideRouter([
+          { path: '', component: Stub },
           { path: 'login', component: Stub },
           { path: 'signup', component: Stub },
           { path: 'wallets', component: Stub },
@@ -94,7 +95,29 @@ describe('Navbar', () => {
       await fixture.whenStable();
     }
 
+    // Default thresholds are checked on an inner page; the home page has its own test.
+    beforeEach(async () => {
+      await TestBed.inject(Router).navigateByUrl('/wallets');
+    });
+
     afterEach(() => setScroll(0));
+
+    it('on the home page appears at 1100px instead of 300px', async () => {
+      await TestBed.inject(Router).navigateByUrl('/');
+      setScroll(0);
+      const fixture = TestBed.createComponent(Navbar);
+      await fixture.whenStable();
+      const el = fixture.nativeElement as HTMLElement;
+
+      await scrollTo(fixture, 300);
+      expect(isHidden(el)).toBe(true);
+      await scrollTo(fixture, 1099);
+      expect(isHidden(el)).toBe(true);
+      await scrollTo(fixture, 1100);
+      expect(isShown(el)).toBe(true);
+      await scrollTo(fixture, 500);
+      expect(isHidden(el)).toBe(true);
+    });
 
     it('is hidden and inert when the page loads at the top', async () => {
       setScroll(0);

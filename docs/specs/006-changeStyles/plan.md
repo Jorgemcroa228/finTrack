@@ -107,6 +107,21 @@ plantillas que los usan.
 - `styles.css`: `body.has-auth-bg .page { margin-top: 6rem }` para que la navbar
   fija no tape el formulario.
 
+## Formulario a la derecha, azul oscuro transparente y botones centrados
+- `body.has-auth-bg .page`: `max-width: 28rem` y
+  `margin: 6rem clamp(1rem, 6vw, 6rem) 2rem auto` → pegado a la derecha.
+- `.liquid-glass`: fondo `rgba(12, 74, 110, 0.74)` = color del footer
+  (`--sky-blue-dark`) transparente (0,74 es el mínimo para que el texto blanco
+  tenga ≥ 4,5:1 sobre la zona blanca de la imagen: 4,71) y sombra
+  `0 24px 60px -12px rgba(12, 74, 110, 0.6)` del mismo color,
+  `backdrop-filter: blur(16px) saturate(160%)`, texto blanco, borde
+  `rgba(255, 255, 255, 0.28)` y reflejo más suave.
+  - Campos: fondo `rgba(255, 255, 255, 0.92)`, texto `#0b1b5c`; foco con anillo celeste.
+  - Errores: `#fecaca` (rojo claro) sobre el azul oscuro.
+  - "¿No tienes cuenta?": `#dbeafe`, centrado; enlace blanco.
+  - Sin transparencia / alto contraste: `--sky-blue-dark` sólido con borde blanco.
+- `.wave-fill-btn`: `justify-self: center` (antes `start`).
+
 ## Botones más pequeños y cuadrados
 - `.wave-fill-btn`: `padding: 0.4rem 1rem`, `font-size: 1rem`,
   `border-radius: 10px` (antes píldora `999px`) y `justify-self: start` para

@@ -8,6 +8,9 @@ import { AuthService } from '../../core/auth/auth.service';
 /** Scroll distance (px) after which the navbar appears. */
 export const SHOW_AFTER_PX = 300;
 
+/** On the home page the navbar appears later, once most of the sky has passed. */
+export const HOME_SHOW_AFTER_PX = 1100;
+
 /** Pages where the navbar is visible from the top, without scrolling (spec 006). */
 export const ALWAYS_VISIBLE_PATHS = ['/login', '/signup'];
 
@@ -25,7 +28,7 @@ export class Navbar {
   protected readonly user = this.auth.currentUser;
   protected readonly isAdmin = this.auth.isAdmin;
 
-  private readonly scrolled = signal(false);
+  private readonly scrollY = signal(0);
   private readonly path = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
@@ -33,7 +36,10 @@ export class Navbar {
     ),
     { initialValue: this.currentPath() },
   );
-  protected readonly visible = computed(() => this.scrolled() || ALWAYS_VISIBLE_PATHS.includes(this.path()));
+  private readonly threshold = computed(() => (this.path() === '/' ? HOME_SHOW_AFTER_PX : SHOW_AFTER_PX));
+  protected readonly visible = computed(
+    () => ALWAYS_VISIBLE_PATHS.includes(this.path()) || this.scrollY() >= this.threshold(),
+  );
 
   constructor() {
     // The page may already be scrolled when it loads (e.g. after a reload).
@@ -41,7 +47,7 @@ export class Navbar {
   }
 
   protected onScroll(): void {
-    this.scrolled.set(window.scrollY >= SHOW_AFTER_PX);
+    this.scrollY.set(window.scrollY);
   }
 
   protected logout(): void {

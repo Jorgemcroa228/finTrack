@@ -67,6 +67,18 @@ API, las validaciones ni el comportamiento de los formularios (spec 001).
   resto de páginas sigue apareciendo al bajar 300px.
 - El formulario deja espacio arriba para que la navbar no lo tape.
 
+### Posición y color del formulario (cambio pedido por el usuario)
+- El formulario va al **lado derecho** de la ventana (primero se pidió a la
+  izquierda y luego se cambió); en móvil ocupa el ancho disponible.
+- La caja es un vidrio del **mismo color que el footer** (`#0c4a6e`),
+  **transparente**, con un **box-shadow del mismo color**. Es tan transparente
+  como permite que el texto blanco se siga leyendo (contraste ≥ 4,5:1 incluso
+  sobre la parte blanca de la imagen): los
+  textos y etiquetas son blancos, los campos claros con texto azul oscuro y los
+  mensajes de error en rojo claro para que se lean sobre el azul.
+- Los botones del formulario y el texto "¿No tienes cuenta? / ¿Ya tienes
+  cuenta?" van **centrados**.
+
 ### Tamaño y forma de los botones de los formularios
 - Los botones de Log in y Sign up son **más pequeños** y **cuadrados con bordes
   redondeados** (radio 10px), en lugar de píldora; no ocupan todo el ancho.
@@ -92,6 +104,9 @@ API, las validaciones ni el comportamiento de los formularios (spec 001).
 - [ ] En `/login` y `/signup` la navbar se ve sin hacer scroll y no tapa el
       formulario; en las demás páginas aparece al bajar 300px.
 - [ ] Los botones de Log in y Sign up son pequeños y cuadrados con bordes redondeados.
+- [ ] El formulario está a la derecha, en un vidrio del color del footer,
+      transparente y con sombra del mismo color,
+      con los botones centrados y los textos legibles.
 - [ ] Con "reducir movimiento" el botón solo cambia de color, sin animación.
 - [ ] Toda la web usa Bebas Neue; si Google Fonts no responde, se ve la fuente
       del sistema.
