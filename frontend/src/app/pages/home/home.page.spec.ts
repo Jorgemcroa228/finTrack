@@ -53,14 +53,24 @@ describe('HomePage', () => {
 
     expect(el.textContent).not.toContain('API:');
     expect(el.querySelector('.api-status')).toBeNull();
-    expect(el.querySelector('h1')?.textContent).not.toContain('fintrack');
+    expect(el.textContent).not.toContain('fintrack'); // the old lowercase title
   });
 
   it('shows the brand title and paragraph', async () => {
     const { el } = await render();
 
-    expect(el.querySelector('h1')?.textContent?.trim()).toBe('Toma el control de tus finanzas.');
+    expect(el.querySelector('h2.tagline-title')?.textContent?.trim()).toBe('Toma el control de tus finanzas.');
     expect(el.querySelector('.tagline-text')?.textContent?.trim()).toBe('Pequeños registros, grandes logros.');
+  });
+
+  it('has a single h1, "FINTRACK", in the wallet stage (spec 008)', async () => {
+    const { el } = await render();
+    const titles = el.querySelectorAll('h1');
+
+    expect(titles.length).toBe(1);
+    expect(titles[0].textContent?.trim()).toBe('FINTRACK');
+    expect(titles[0].classList).toContain('brand-title');
+    expect(titles[0].closest('app-scroll-sequence .stage')).not.toBeNull();
   });
 
   it('keeps the sky band and the wallet animation', async () => {

@@ -15,6 +15,8 @@
   --sky-hero-height: 1600px;
   /* Brand font for the whole site (spec 006); falls back to the system font. */
   --font-brand: 'Bebas Neue', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Home title "FINTRACK" (spec 008). */
+  --font-title: 'Anton', 'Bebas Neue', Impact, sans-serif;
   /* Wave that fills the Log in / Sign up form buttons (spec 006); white text on it is ~9:1. */
   --wave-blue: #0000d6;
 }
