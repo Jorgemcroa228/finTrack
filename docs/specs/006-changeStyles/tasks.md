@@ -63,7 +63,8 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
       Prueba: `login.page.spec.ts` y `signup.page.spec.ts` (`neu-btn`); suite
       completa en verde (124). Revisado en Edge sin interfaz.
 - [x] T13. Botón Log out cuadrado con bordes redondeados y ola diagonal
-      (abajo-derecha → arriba-izquierda) en `#0000ff` al pasar el mouse.
+      (abajo-derecha → arriba-izquierda) al pasar el mouse, todo en el color
+      del footer (`--sky-blue-dark`).
       Prueba: `navbar.spec.ts` (`logout-btn`); suite completa en verde (120).
       Revisado en Edge sin interfaz (capturas de la animación).
 

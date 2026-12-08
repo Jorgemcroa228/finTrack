@@ -207,8 +207,9 @@ manual.
 ## Cambio: botón Log out (T13, 2026-12-08)
 - `navbar.html`: Log out pasa de `.wave-btn` (compartida con unos 12 botones)
   a una clase propia, `.logout-btn`, definida en `navbar.css`.
-- `.logout-btn`: `border-radius: 10px`, `padding: 0.4rem 1rem`, borde
-  `--sky-blue`, fondo `--cloud-white`, texto `--sky-blue-text`.
+- `.logout-btn`: `border-radius: 10px`, `padding: 0.4rem 1rem`, borde y texto
+  `--sky-blue-dark` (color del footer), fondo `--cloud-white`; la ola también
+  es `--sky-blue-dark`.
 - La ola es `::before`: una mancha de bordes ondulados (`border-radius: 42% 45%
   40% 47%`, 260 % del ancho) centrada en la esquina inferior derecha, en
   `scale(0)`; en hover pasa a `scale(1) rotate(160deg)` en 650 ms

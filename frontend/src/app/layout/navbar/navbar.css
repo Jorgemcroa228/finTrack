@@ -69,10 +69,11 @@
   align-items: center;
   justify-content: center;
   padding: 0.4rem 1rem;
-  border: 2px solid var(--sky-blue);
+  /* Footer colour (--sky-blue-dark), at rest and in the wave. */
+  border: 2px solid var(--sky-blue-dark);
   border-radius: 10px;
   background: var(--cloud-white);
-  color: var(--sky-blue-text);
+  color: var(--sky-blue-dark);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -92,7 +93,7 @@
   width: 260%;
   aspect-ratio: 1;
   border-radius: 42% 45% 40% 47%;
-  background: var(--hover-blue);
+  background: var(--sky-blue-dark);
   translate: -50% -50%;
   transform: scale(0) rotate(0deg);
   transition: transform 650ms cubic-bezier(0.45, 0, 0.25, 1);
@@ -106,7 +107,7 @@
 .logout-btn:hover,
 .logout-btn:focus-visible {
   color: #fff;
-  border-color: var(--hover-blue);
+  border-color: var(--sky-blue-dark);
   /* The text turns white once the wave reaches it, so it never fades on a light background. */
   transition:
     color 200ms ease 200ms,

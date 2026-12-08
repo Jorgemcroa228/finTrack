@@ -164,8 +164,10 @@ up dejan el barrido `#0000d6` y usan el diseño del botón
 ## Cambio: botón Log out cuadrado con ola diagonal (2026-12-08)
 A pedido del usuario, el botón **Log out** del navbar:
 - Es cuadrado con bordes redondeados (10 px), ya no una píldora.
-- Al pasar el mouse (o con foco de teclado), una ola azul (`#0000ff`, el mismo
-  azul del hover de Log in / Sign up) nace en la esquina **inferior derecha** y
+- Color del footer (`--sky-blue-dark`, `#0c4a6e`): borde y texto en reposo, y
+  la ola del hover (cambio pedido después; antes era `#0000ff`).
+- Al pasar el mouse (o con foco de teclado), una ola del color del footer nace
+  en la esquina **inferior derecha** y
   llena el botón hasta la esquina **superior izquierda**; el texto pasa a
   blanco cuando la ola lo alcanza.
 - Con "reducir movimiento": sin animación, solo el cambio de color.
