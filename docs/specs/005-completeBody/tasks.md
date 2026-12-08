@@ -55,7 +55,7 @@ No pasar al siguiente módulo sin terminar y verificar el actual.
       aislamiento entre dos usuarios: 404). Falta revisarlo en el navegador.
 
 ## M5 - Notificaciones
-- [ ] T14. **Pendiente de aprobar dependencias** (`wrangler`, `typescript`, `vitest`).
+- [x] T14. Dependencias aprobadas (`wrangler`, `typescript`, `vitest`, solo de desarrollo).
       Proyecto `cloudflare-worker/` (TypeScript, Wrangler, Vitest):
       `POST /notify`, autenticación con `WORKER_SECRET`, plantillas WELCOME y
       NEW_EXPENSE, cliente de Resend, README.
@@ -66,6 +66,11 @@ No pasar al siguiente módulo sin terminar y verificar el actual.
       `AuthServiceTest` y `TransactionServiceTest` (eventos).
 - [ ] T16. Verificación manual con `wrangler dev`: llega el correo al
       registrarse y al crear un gasto; con el Worker apagado todo se guarda igual.
+      Hecho con clave de Resend falsa: el backend llama al Worker (`wrangler dev`),
+      el Worker valida y llama a Resend (502 por la clave falsa) y el registro y
+      el gasto se guardan igual (201). Con la clave real (2026-12-08) Resend
+      aceptó los dos correos (202, enviados a `delivered@resend.dev`). Falta
+      verlos llegar a un buzón propio registrándose desde la app.
 
 ## M6 - Agente IA
 - [x] T17. Backend: `GeminiClient`, `AssistantTools` (`getBalance`,

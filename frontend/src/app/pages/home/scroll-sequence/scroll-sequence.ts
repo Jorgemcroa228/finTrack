@@ -1,6 +1,9 @@
-import { Component, ElementRef, OnDestroy, afterNextRender, viewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, afterNextRender, signal, viewChild } from '@angular/core';
 
 import { FRAME_COUNT, frameForProgress, framePath, scrollProgress } from './frames';
+
+/** The wallet appears this long after the page loads, so the title is seen first (spec 008). */
+export const WALLET_DELAY_MS = 2000;
 
 /**
  * Wallet animation scrubbed by scroll. The section lies on top of the sky band
@@ -27,12 +30,20 @@ export class ScrollSequence implements OnDestroy {
   private targetIndex = 0;
   private rafId: number | null = null;
   private reducedMotion = false;
+  private readyTimer: ReturnType<typeof setTimeout> | null = null;
+
+  /** True once WALLET_DELAY_MS has passed: the wallet fades in. */
+  protected readonly ready = signal(false);
 
   constructor() {
     afterNextRender(() => this.start());
   }
 
   ngOnDestroy(): void {
+    if (this.readyTimer !== null) {
+      clearTimeout(this.readyTimer);
+      this.readyTimer = null;
+    }
     if (this.rafId !== null) {
       cancelAnimationFrame(this.rafId);
       this.rafId = null;
@@ -50,6 +61,12 @@ export class ScrollSequence implements OnDestroy {
   }
 
   private start(): void {
+    // Frames start loading now; the wallet is only shown after the delay.
+    this.readyTimer = setTimeout(() => {
+      this.readyTimer = null;
+      this.ready.set(true);
+    }, WALLET_DELAY_MS);
+
     this.ctx = this.canvas().nativeElement.getContext('2d');
     if (!this.ctx) {
       return;

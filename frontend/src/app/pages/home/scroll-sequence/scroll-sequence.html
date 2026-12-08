@@ -1,5 +1,7 @@
-<section #section class="scroll-sequence" aria-hidden="true">
+<section #section class="scroll-sequence">
   <div class="stage">
-    <canvas #canvas width="1280" height="720"></canvas>
+    <canvas #canvas width="1280" height="720" aria-hidden="true" [class.is-ready]="ready()"></canvas>
+    <!-- Content shown behind the wallet, centred, e.g. the home title (spec 008). -->
+    <ng-content />
   </div>
 </section>

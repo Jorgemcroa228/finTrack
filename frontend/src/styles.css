@@ -15,6 +15,8 @@
   --sky-hero-height: 1600px;
   /* Brand font for the whole site (spec 006); falls back to the system font. */
   --font-brand: 'Bebas Neue', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Home title "FINTRACK" (spec 008). */
+  --font-title: 'Anton', 'Bebas Neue', Impact, sans-serif;
   /* Wave that fills the Log in / Sign up form buttons (spec 006); white text on it is ~9:1. */
   --wave-blue: #0000d6;
 }
@@ -264,26 +266,34 @@ body.has-auth-bg {
   background: var(--cloud-white) url('/auth-bg.webp') center / cover no-repeat fixed;
 }
 
-/* The navbar is visible from the top on these pages: leave room under it. */
+/* Form on the right side of the window; the navbar is visible from the top
+   on these pages, so leave room under it. */
 body.has-auth-bg .page {
-  margin-top: 6rem;
+  max-width: 28rem;
+  margin: 6rem clamp(1rem, 6vw, 6rem) 2rem auto;
 }
 
-/* Blue liquid glass box for the forms. */
+body.has-auth-bg .page h1 {
+  color: #0b1b5c;
+}
+
+/* Liquid glass box for the forms: the footer colour (--sky-blue-dark), transparent,
+   with a shadow of the same colour. */
 .liquid-glass {
   position: relative;
   isolation: isolate;
   margin-bottom: 1.5rem;
   padding: 2rem;
   border-radius: 28px;
-  color: #0b1b5c;
-  background: linear-gradient(135deg, rgba(0, 0, 214, 0.22), rgba(56, 132, 255, 0.12));
-  backdrop-filter: blur(18px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+  /* 0.74 is the most transparent value where white text keeps >= 4.5:1 over the white part of the image. */
+  background: rgba(12, 74, 110, 0.74);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  /* Small, deep shadow: a darker shade of the footer colour, close to the box. */
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -12px 24px rgba(0, 0, 214, 0.12),
-    0 24px 60px -20px rgba(0, 0, 160, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 14px -2px rgba(4, 30, 46, 0.85);
 }
 
 /* Curved reflection: light on the surface of the glass. */
@@ -293,45 +303,53 @@ body.has-auth-bg .page {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(120% 60% at 20% 0%, rgba(255, 255, 255, 0.55), transparent 60%);
+  background: radial-gradient(120% 60% at 20% 0%, rgba(255, 255, 255, 0.18), transparent 60%);
   pointer-events: none;
 }
 
 .liquid-glass .field label {
-  color: #0b1b5c;
+  color: #fff;
 }
 
 .liquid-glass .field input {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(0, 0, 214, 0.25);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #0b1b5c;
 }
 
 .liquid-glass .field input:focus {
   outline: none;
-  border-color: var(--wave-blue);
-  box-shadow: 0 0 0 4px rgba(0, 0, 214, 0.25);
+  border-color: #fff;
+  box-shadow: 0 0 0 4px rgba(147, 197, 253, 0.55);
+}
+
+/* Error texts in light red so they read on the dark glass. */
+.liquid-glass .field-error,
+.liquid-glass .error-banner {
+  color: #fecaca;
 }
 
 .liquid-glass .hint {
-  color: #1e2a6b;
+  color: #dbeafe;
+  text-align: center;
 }
 
 .liquid-glass .hint a {
-  color: var(--wave-blue);
+  color: #fff;
   font-weight: 600;
 }
 
 @supports not (backdrop-filter: blur(1px)) {
   .liquid-glass {
-    background: rgba(238, 242, 255, 0.95);
+    background: rgba(12, 74, 110, 0.95);
   }
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .liquid-glass {
-    background: #eef2ff;
+    background: var(--sky-blue-dark);
     backdrop-filter: none;
-    border: 2px solid var(--wave-blue);
+    border: 2px solid #fff;
   }
 
   .liquid-glass::before {
@@ -349,7 +367,7 @@ body.has-auth-bg .page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  justify-self: start;
+  justify-self: center;
   padding: 0.4rem 1rem;
   border: 2px solid var(--wave-blue);
   border-radius: 10px;

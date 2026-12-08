@@ -66,6 +66,15 @@ página de inicio (sigue instalado; quitarlo sería otro cambio a aprobar).
 - Párrafo: `font-size: clamp(1.25rem, 3vw, 2rem)`, color `--sky-blue-text`
   (`#075985` sobre `#f8fafc` ≈ 7:1).
 
+## Navbar en la página de inicio (1100px)
+- `navbar.ts`: constante `HOME_SHOW_AFTER_PX = 1100`; se guarda `scrollY` en un
+  signal y `threshold = computed(() => path() === '/' ? 1100 : 300)`;
+  `visible = ALWAYS_VISIBLE_PATHS.includes(path()) || scrollY() >= threshold()`.
+  `visible` solo cambia al cruzar el umbral, así que la vista no se repinta en
+  cada píxel de scroll.
+- Prueba en `navbar.spec.ts`: en `/`, oculta a 300 y 1099, visible a 1100 y
+  oculta al volver a 500; las pruebas de 300px se hacen en `/wallets`.
+
 ## Footer (`layout/footer`)
 - Componente `Footer` (`app-footer`) con `AuthService.isLoggedIn` para elegir los
   enlaces y `year = new Date().getFullYear()`.

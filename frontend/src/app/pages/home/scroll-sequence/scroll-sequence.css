@@ -16,7 +16,9 @@
   height: var(--sky-hero-height);
 }
 
-/* Stays on screen while the section scrolls; the wallet sits centred on the sky. */
+/* Stays on screen while the section scrolls. The wallet and the projected
+   content (the home title) share the same centred grid cell: the title stays
+   still in the centre and the wallet is drawn on top of it (spec 008). */
 .stage {
   position: sticky;
   top: 0;
@@ -25,8 +27,25 @@
   height: 100vh;
 }
 
+/* Above the title (z-index 2 > 1). Hidden until the 2 s delay ends; only
+   opacity changes, so nothing moves when it appears. */
 canvas {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
   display: block;
   width: min(90vw, 1100px, calc((100vh - 6rem) * 16 / 9));
   aspect-ratio: 16 / 9;
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+}
+
+canvas.is-ready {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  canvas {
+    transition: none;
+  }
 }

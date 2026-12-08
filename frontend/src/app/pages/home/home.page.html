@@ -3,9 +3,12 @@
 
 <!-- Brand message after the sky (spec 007): slides in from right to left. -->
 <section class="tagline" #tagline [class.is-visible]="visible()" aria-labelledby="tagline-title">
-  <h1 id="tagline-title" class="tagline-title">Toma el control de tus finanzas.</h1>
+  <h2 id="tagline-title" class="tagline-title">Toma el control de tus finanzas.</h2>
   <span class="tagline-accent" aria-hidden="true"></span>
   <p class="tagline-text">Pequeños registros, grandes logros.</p>
 </section>
 
-<app-scroll-sequence />
+<!-- Wallet over the sky, drawn on top of the centred brand title (spec 008). -->
+<app-scroll-sequence>
+  <h1 class="brand-title">FINTRACK</h1>
+</app-scroll-sequence>

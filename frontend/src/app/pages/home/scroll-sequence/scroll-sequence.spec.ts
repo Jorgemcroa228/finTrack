@@ -1,7 +1,8 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { FRAME_COUNT, framePath } from './frames';
-import { ScrollSequence } from './scroll-sequence';
+import { ScrollSequence, WALLET_DELAY_MS } from './scroll-sequence';
 
 /** Image stand-in: jsdom never loads images, so tests fire onload by hand. */
 class FakeImage {
@@ -146,10 +147,59 @@ describe('ScrollSequence', () => {
     expect(drawnSrcs()).toEqual([framePath(FRAME_COUNT - 1)]);
   });
 
-  it('is hidden from screen readers', async () => {
+  it('hides only the wallet canvas from screen readers, not the section', async () => {
     const fixture = await render();
+    const el = fixture.nativeElement as HTMLElement;
 
-    expect((fixture.nativeElement as HTMLElement).querySelector('section')?.getAttribute('aria-hidden')).toBe('true');
+    expect(el.querySelector('canvas')?.getAttribute('aria-hidden')).toBe('true');
+    expect(el.querySelector('section')?.hasAttribute('aria-hidden')).toBe(false);
+  });
+
+  describe('2 second delay (spec 008)', () => {
+    /** The real setTimeout is kept; the test grabs the wallet timer to run it by hand. */
+    function walletTimer(spy: ReturnType<typeof vi.spyOn>) {
+      const call = spy.mock.calls.find((c: unknown[]) => c[1] === WALLET_DELAY_MS);
+      expect(call).toBeDefined();
+      return { run: call![0] as () => void, id: spy.mock.results[spy.mock.calls.indexOf(call!)].value };
+    }
+
+    it('shows the wallet only when the delay ends, while frames load from the start', async () => {
+      const setTimeoutSpy = vi.spyOn(globalThis, 'setTimeout');
+      const fixture = await render();
+      const canvas = (fixture.nativeElement as HTMLElement).querySelector('canvas')!;
+
+      expect(WALLET_DELAY_MS).toBe(2000);
+      expect(canvas.classList).not.toContain('is-ready');
+      expect(FakeImage.all.length).toBe(FRAME_COUNT);
+
+      walletTimer(setTimeoutSpy).run();
+      await fixture.whenStable();
+      expect(canvas.classList).toContain('is-ready');
+    });
+
+    it('cancels the delay when destroyed', async () => {
+      const setTimeoutSpy = vi.spyOn(globalThis, 'setTimeout');
+      const clearTimeoutSpy = vi.spyOn(globalThis, 'clearTimeout');
+      const fixture = await render();
+      const { id } = walletTimer(setTimeoutSpy);
+
+      fixture.destroy();
+      expect(clearTimeoutSpy).toHaveBeenCalledWith(id);
+    });
+  });
+
+  it('shows projected content in the sticky stage, behind the wallet', async () => {
+    @Component({
+      imports: [ScrollSequence],
+      template: '<app-scroll-sequence><h1 class="title">FINTRACK</h1></app-scroll-sequence>',
+    })
+    class Host {}
+    TestBed.configureTestingModule({ imports: [Host] });
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const stage = (fixture.nativeElement as HTMLElement).querySelector('.stage')!;
+
+    expect(Array.from(stage.children).map((c) => c.tagName)).toEqual(['CANVAS', 'H1']);
   });
 
   it('does nothing without a 2D context', async () => {
