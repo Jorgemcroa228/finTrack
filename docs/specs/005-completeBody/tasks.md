@@ -68,7 +68,9 @@ No pasar al siguiente módulo sin terminar y verificar el actual.
       registrarse y al crear un gasto; con el Worker apagado todo se guarda igual.
       Hecho con clave de Resend falsa: el backend llama al Worker (`wrangler dev`),
       el Worker valida y llama a Resend (502 por la clave falsa) y el registro y
-      el gasto se guardan igual (201). Falta probarlo con una clave real.
+      el gasto se guardan igual (201). Con la clave real (2026-12-08) Resend
+      aceptó los dos correos (202, enviados a `delivered@resend.dev`). Falta
+      verlos llegar a un buzón propio registrándose desde la app.
 
 ## M6 - Agente IA
 - [x] T17. Backend: `GeminiClient`, `AssistantTools` (`getBalance`,
