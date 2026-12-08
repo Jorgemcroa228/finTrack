@@ -62,6 +62,10 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
       adamgiebl (lucky-donkey-6) en azul claro.
       Prueba: `login.page.spec.ts` y `signup.page.spec.ts` (`neu-btn`); suite
       completa en verde (124). Revisado en Edge sin interfaz.
+- [x] T13. Botón Log out cuadrado con bordes redondeados y ola diagonal
+      (abajo-derecha → arriba-izquierda) en `#0000ff` al pasar el mouse.
+      Prueba: `navbar.spec.ts` (`logout-btn`); suite completa en verde (120).
+      Revisado en Edge sin interfaz (capturas de la animación).
 
 ## Cierre
 - [x] T6. Ejecutar `ng test` completo y `ng build` sin errores.

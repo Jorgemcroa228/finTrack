@@ -78,3 +78,15 @@ Es un cambio solo de frontend. No cambia el backend ni el agente.
 2. **Fondo:** sin fondo, solo la forma negra.
 3. **En `/assistant`:** el botón también se muestra.
 4. **Sin sesión:** se muestra y al pulsarlo lleva al login.
+
+## Cambio: navbar desde el inicio en todas las páginas menos la principal (2026-12-08)
+A pedido del usuario, la regla del navbar se simplifica:
+- **Página principal (`/`):** sin cambios. El navbar aparece al bajar 1100 px.
+- **Todas las demás páginas** (login, signup, billeteras, cuenta, admin,
+  dashboard, ingresos, gastos, asistente): el navbar se ve **desde arriba**.
+  Ya no existe la espera de 300 px de la spec 002.
+- En todas esas páginas el contenido baja para que el navbar fijo no tape el
+  título (6rem; 8rem en pantallas de 560 px o menos, donde el navbar ocupa dos
+  líneas).
+- Reemplaza las reglas anteriores de esta spec sobre `/assistant` y
+  `/account`, que quedan incluidas.

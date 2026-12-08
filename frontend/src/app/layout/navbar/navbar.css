@@ -1,4 +1,4 @@
-/* Hidden at the top of the page; appears fixed once the user scrolls SHOW_AFTER_PX (300px). */
+/* Fixed at the top. Visible from the start on every page; on home it appears after HOME_SHOW_AFTER_PX (1100px). */
 .navbar {
   position: fixed;
   inset: 0 0 auto 0;
@@ -55,4 +55,80 @@
 .nav-link:hover,
 .nav-link:focus-visible {
   text-decoration: underline;
+}
+/*
+ * Log out: square with rounded corners. On hover a wave (a rotating blob with a
+ * wavy edge) rises from the bottom-right corner and fills the button up to the
+ * top-left corner.
+ */
+.logout-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--sky-blue);
+  border-radius: 10px;
+  background: var(--cloud-white);
+  color: var(--sky-blue-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 300ms ease,
+    border-color 300ms ease,
+    transform 100ms ease-out;
+}
+
+/* The wave: a big blob centred on the bottom-right corner, hidden (scale 0). */
+.logout-btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 100%;
+  top: 100%;
+  width: 260%;
+  aspect-ratio: 1;
+  border-radius: 42% 45% 40% 47%;
+  background: var(--hover-blue);
+  translate: -50% -50%;
+  transform: scale(0) rotate(0deg);
+  transition: transform 650ms cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.logout-btn:hover::before,
+.logout-btn:focus-visible::before {
+  transform: scale(1) rotate(160deg);
+}
+
+.logout-btn:hover,
+.logout-btn:focus-visible {
+  color: #fff;
+  border-color: var(--hover-blue);
+  /* The text turns white once the wave reaches it, so it never fades on a light background. */
+  transition:
+    color 200ms ease 200ms,
+    border-color 300ms ease,
+    transform 100ms ease-out;
+}
+
+.logout-btn:active {
+  transform: scale(0.97);
+}
+
+.logout-btn:focus-visible {
+  outline: 3px solid var(--sky-blue-dark);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: no wave, just the colour change. */
+@media (prefers-reduced-motion: reduce) {
+  .logout-btn,
+  .logout-btn:hover,
+  .logout-btn:focus-visible,
+  .logout-btn::before {
+    transition: none;
+  }
 }

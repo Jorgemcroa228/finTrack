@@ -52,14 +52,14 @@ describe('Navbar', () => {
     const skyButtons = Array.from(el.querySelectorAll('a.sky-btn')).map((a) => a.textContent?.trim());
 
     expect(skyButtons).toEqual(['Log in', 'Sign up']);
-    expect(el.querySelector('.wave-btn')).toBeNull();
+    expect(el.querySelector('.logout-btn')).toBeNull();
   });
 
-  it('with session Log out keeps the wave button', async () => {
+  it('with session Log out uses the square wave button', async () => {
     TestBed.inject(AuthService).setToken(sessionToken());
     const el = await render();
 
-    expect(el.querySelector('button.wave-btn')?.textContent?.trim()).toBe('Log out');
+    expect(el.querySelector('button.logout-btn')?.textContent?.trim()).toBe('Log out');
     expect(el.querySelector('.sky-btn')).toBeNull();
   });
 
@@ -97,19 +97,24 @@ describe('Navbar', () => {
       await fixture.whenStable();
     }
 
-    // Default thresholds are checked on an inner page; the home page has its own test.
-    beforeEach(async () => {
-      await TestBed.inject(Router).navigateByUrl('/wallets');
-    });
-
     afterEach(() => setScroll(0));
 
-    it('on the home page appears at 1100px instead of 300px', async () => {
-      await TestBed.inject(Router).navigateByUrl('/');
-      setScroll(0);
+    async function renderAt(path: string, y = 0) {
+      await TestBed.inject(Router).navigateByUrl(path);
+      setScroll(y);
       const fixture = TestBed.createComponent(Navbar);
       await fixture.whenStable();
-      const el = fixture.nativeElement as HTMLElement;
+      return { fixture, el: fixture.nativeElement as HTMLElement };
+    }
+
+    it('on the home page is hidden and inert at the top', async () => {
+      const { el } = await renderAt('/');
+
+      expect(isHidden(el)).toBe(true);
+    });
+
+    it('on the home page appears at 1100px and hides again when scrolling back up', async () => {
+      const { fixture, el } = await renderAt('/');
 
       await scrollTo(fixture, 300);
       expect(isHidden(el)).toBe(true);
@@ -121,78 +126,34 @@ describe('Navbar', () => {
       expect(isHidden(el)).toBe(true);
     });
 
-    it('is hidden and inert when the page loads at the top', async () => {
-      setScroll(0);
-      const el = await render();
+    it('on the home page starts visible if it loads already scrolled past 1100px', async () => {
+      const { el } = await renderAt('/', 1200);
 
-      expect(isHidden(el)).toBe(true);
-    });
-
-    it('stays hidden at 299px and appears at 300px', async () => {
-      setScroll(0);
-      const fixture = TestBed.createComponent(Navbar);
-      await fixture.whenStable();
-      const el = fixture.nativeElement as HTMLElement;
-
-      await scrollTo(fixture, 299);
-      expect(isHidden(el)).toBe(true);
-
-      await scrollTo(fixture, 300);
       expect(isShown(el)).toBe(true);
     });
 
-    it('hides again when scrolling back up', async () => {
-      setScroll(0);
-      const fixture = TestBed.createComponent(Navbar);
-      await fixture.whenStable();
-      const el = fixture.nativeElement as HTMLElement;
-
-      await scrollTo(fixture, 400);
-      expect(isShown(el)).toBe(true);
-
-      await scrollTo(fixture, 100);
-      expect(isHidden(el)).toBe(true);
-    });
-
-    it('is visible from the top on /login and /signup, without scrolling (spec 006)', async () => {
-      setScroll(0);
+    it('is visible from the top on every other page (spec 009)', async () => {
+      const { fixture, el } = await renderAt('/wallets');
       const router = TestBed.inject(Router);
-      const fixture = TestBed.createComponent(Navbar);
-      const el = fixture.nativeElement as HTMLElement;
 
-      for (const path of ['/login', '/signup']) {
+      for (const path of ['/wallets', '/login', '/signup', '/assistant', '/account']) {
         await router.navigateByUrl(path);
         await fixture.whenStable();
         expect(isShown(el)).toBe(true);
       }
 
-      await router.navigateByUrl('/wallets');
-      await fixture.whenStable();
-      expect(isHidden(el)).toBe(true);
-    });
-
-    it('is visible from the top on /assistant and /account (spec 009)', async () => {
-      setScroll(0);
-      const router = TestBed.inject(Router);
-      const fixture = TestBed.createComponent(Navbar);
-      const el = fixture.nativeElement as HTMLElement;
-
-      for (const path of ['/assistant', '/account']) {
-        await router.navigateByUrl(path);
-        await fixture.whenStable();
-        expect(isShown(el)).toBe(true);
-      }
-
-      await router.navigateByUrl('/wallets');
-      await fixture.whenStable();
-      expect(isHidden(el)).toBe(true);
-    });
-
-    it('starts visible if the page loads already scrolled', async () => {
-      setScroll(500);
-      const el = await render();
-
+      // And it stays visible while scrolling.
+      await scrollTo(fixture, 50);
       expect(isShown(el)).toBe(true);
+    });
+
+    it('hides when going back to the home page at the top', async () => {
+      const { fixture, el } = await renderAt('/wallets');
+      expect(isShown(el)).toBe(true);
+
+      await TestBed.inject(Router).navigateByUrl('/');
+      await fixture.whenStable();
+      expect(isHidden(el)).toBe(true);
     });
   });
 

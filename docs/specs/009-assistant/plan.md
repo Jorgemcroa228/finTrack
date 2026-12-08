@@ -99,3 +99,16 @@ Manual (navegador):
   final del footer). Se deja margen; revisar en la prueba manual.
 - **Licencia:** los componentes de uiverse.io son MIT; se mantiene la
   atribución en el CSS.
+
+## Cambio: navbar en todas las páginas menos la principal (T10, 2026-12-08)
+- `navbar.ts`: se eliminan `SHOW_AFTER_PX` (300) y `ALWAYS_VISIBLE_PATHS`;
+  `visible = path !== '/' || scrollY >= HOME_SHOW_AFTER_PX (1100)`.
+- `styles.css`: `.page` pasa a `margin: 6rem auto 2.5rem` (8rem arriba en
+  ≤ 560 px). Se elimina `.page.has-navbar` y la clase en `account.page.html`.
+- `app-shell`: `.shell` con `padding-top: 6rem` siempre (8rem en ≤ 560 px) y
+  el menú lateral `sticky` con `top: 6rem` en escritorio. Se eliminan
+  `NAVBAR_PATHS`, `hasNavbar` y la clase `has-navbar`.
+- Pruebas: `navbar.spec.ts` reescrito (inicio: oculto arriba, aparece a
+  1100 px, se oculta al subir, visible si carga con scroll; resto de páginas:
+  visible arriba y al hacer scroll; al volver al inicio se oculta). Se quitan
+  las pruebas de `has-navbar` de `app-shell.spec.ts` y `account.page.spec.ts`.
