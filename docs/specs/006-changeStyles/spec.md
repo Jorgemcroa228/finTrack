@@ -147,3 +147,16 @@ uiverse.io (claymorphism), en azul claro y azul cielo:
   y los errores a rojo oscuro (`#991b1b`); todo el texto queda ≥ 4,5:1.
 - Con "más contraste" del sistema: fondo blanco con borde azul oscuro.
 - Posición, tamaño, campos y botones no cambian.
+
+## Cambio: botón "neumorphism" en Log in y Sign up (2026-12-08)
+A pedido del usuario, los botones de envío de los formularios de Log in y Sign
+up dejan el barrido `#0000d6` y usan el diseño del botón
+`adamgiebl/lucky-donkey-6` de uiverse.io (neumorphism):
+- Mismo color que la tarjeta (azul claro, `--sky-blue-light`), con una sombra
+  azul cielo oscura abajo a la derecha y una casi blanca arriba a la izquierda,
+  para que parezca en relieve sobre la tarjeta.
+- Texto azul oscuro (`--sky-blue-dark`, unos 7,5:1).
+- Al pasar el mouse el borde se vuelve blanco; al pulsar, las sombras se
+  achican (el botón "se hunde").
+- Foco con teclado: contorno azul oscuro. Mientras envía: semitransparente.
+- Los botones Log in / Sign up del navbar no cambian.

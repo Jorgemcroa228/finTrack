@@ -66,9 +66,9 @@ describe('LoginPage', () => {
     expect(navigate).not.toHaveBeenCalled();
   });
 
-  it('uses the sky-blue clay card and the wave fill button (spec 006)', () => {
+  it('uses the sky-blue clay card and the neumorphism button (spec 006)', () => {
     expect(el.querySelector('form')?.classList).toContain('clay-card');
-    expect(el.querySelector('button[type="submit"]')?.classList).toContain('wave-fill-btn');
+    expect(el.querySelector('button[type="submit"]')?.classList).toContain('neu-btn');
   });
 
   it('shows the network background on <body> only while the page is open', () => {

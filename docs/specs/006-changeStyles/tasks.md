@@ -58,6 +58,10 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
       Prueba: `login.page.spec.ts` y `signup.page.spec.ts` (`clay-card`); suite
       completa en verde (124); `ng build` sin errores. Revisado en Edge sin
       interfaz: contraste del texto ≥ 5,2:1 sobre los píxeles reales.
+- [x] T12. Botón de envío de Log in / Sign up con el estilo neumorphism de
+      adamgiebl (lucky-donkey-6) en azul claro.
+      Prueba: `login.page.spec.ts` y `signup.page.spec.ts` (`neu-btn`); suite
+      completa en verde (124). Revisado en Edge sin interfaz.
 
 ## Cierre
 - [x] T6. Ejecutar `ng test` completo y `ng build` sin errores.

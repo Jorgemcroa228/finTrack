@@ -194,3 +194,12 @@ manual.
   Atribución "Uiverse.io by adamgiebl" en el comentario.
 - `login.page.html` / `signup.page.html`: `class="clay-card form"`.
 - Pruebas: `login.page.spec.ts` y `signup.page.spec.ts` comprueban `clay-card`.
+
+## Cambio: botón "neumorphism" (T12, 2026-12-08)
+- `styles.css`: `.wave-fill-btn` (barrido `#0000d6`) se sustituye por `.neu-btn`:
+  fondo y borde `--sky-blue-light`, `border-radius: 0.5em`, `padding: 0.55em
+  1.6em`, `box-shadow: 6px 6px 12px #8fb9ca, -6px -6px 12px #effaff`; hover con
+  borde blanco; `:active` con sombras de 4 px; transición de 0,3 s (sin ella con
+  movimiento reducido). Atribución "Uiverse.io by adamgiebl" en el comentario.
+- `login.page.html` / `signup.page.html`: `class="neu-btn"`.
+- Pruebas: `login.page.spec.ts` y `signup.page.spec.ts` comprueban `neu-btn`.

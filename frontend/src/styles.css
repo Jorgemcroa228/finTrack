@@ -349,70 +349,49 @@ body.has-auth-bg .page h1 {
   }
 }
 
-/* Form button (Log in / Sign up): compact, square with rounded corners.
-   A #0000d6 fill sweeps in from the left, fills the whole button and leaves
-   through the right (class name kept). */
-.wave-fill-btn {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* Form button (Log in / Sign up): neumorphism (Uiverse.io by adamgiebl, lucky-donkey-6, MIT),
+   in the light blue of the clay card so it looks raised from the same surface:
+   a dark sky-blue shadow bottom-right and a light one top-left. */
+.neu-btn {
   justify-self: center;
-  padding: 0.4rem 1rem;
-  border: 2px solid var(--wave-blue);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--wave-blue);
+  padding: 0.55em 1.6em;
+  border: 1px solid var(--sky-blue-light);
+  border-radius: 0.5em;
+  background: var(--sky-blue-light);
+  color: var(--sky-blue-dark);
   font: inherit;
-  font-size: 1rem;
+  font-size: 1.1rem;
   letter-spacing: 0.05em;
   cursor: pointer;
-  transition:
-    color 250ms ease,
-    transform 100ms ease-out;
+  box-shadow:
+    6px 6px 12px #8fb9ca,
+    -6px -6px 12px #effaff;
+  transition: all 0.3s;
 }
 
-.wave-fill-btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--wave-blue);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 400ms cubic-bezier(0.25, 1, 0.5, 1);
+.neu-btn:hover:not(:disabled) {
+  border-color: #fff;
 }
 
-.wave-fill-btn:hover:not(:disabled),
-.wave-fill-btn:focus-visible {
-  color: #fff;
+/* Pressed: the shadows shrink, as if the button sinks a little. */
+.neu-btn:active:not(:disabled) {
+  box-shadow:
+    4px 4px 12px #8fb9ca,
+    -4px -4px 12px #effaff;
 }
 
-.wave-fill-btn:hover:not(:disabled)::before,
-.wave-fill-btn:focus-visible::before {
-  transform: scaleX(1);
-  transform-origin: left;
+.neu-btn:focus-visible {
+  outline: 3px solid var(--sky-blue-dark);
+  outline-offset: 3px;
 }
 
-.wave-fill-btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
-.wave-fill-btn:focus-visible {
-  outline: 3px solid #0b1b5c;
-  outline-offset: 2px;
-}
-
-.wave-fill-btn:disabled {
+.neu-btn:disabled {
   opacity: 0.6;
   cursor: wait;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wave-fill-btn,
-  .wave-fill-btn::before {
+  .neu-btn {
     transition: none;
   }
 }
