@@ -19,7 +19,7 @@ h2 {
 }
 
 .panel {
-  background: #1e1d1d;
+  background: #1762a3a0;
   border-radius: var(--radius);
   padding: 1.25rem;
   box-shadow: 0 10px 30px -15px rgba(12, 74, 110, 0.5);

@@ -203,3 +203,18 @@ manual.
   movimiento reducido). Atribución "Uiverse.io by adamgiebl" en el comentario.
 - `login.page.html` / `signup.page.html`: `class="neu-btn"`.
 - Pruebas: `login.page.spec.ts` y `signup.page.spec.ts` comprueban `neu-btn`.
+
+## Cambio: botón Log out (T13, 2026-12-08)
+- `navbar.html`: Log out pasa de `.wave-btn` (compartida con unos 12 botones)
+  a una clase propia, `.logout-btn`, definida en `navbar.css`.
+- `.logout-btn`: `border-radius: 10px`, `padding: 0.4rem 1rem`, borde y texto
+  `--sky-blue-dark` (color del footer), fondo `--cloud-white`; la ola también
+  es `--sky-blue-dark`.
+- La ola es `::before`: una mancha de bordes ondulados (`border-radius: 42% 45%
+  40% 47%`, 260 % del ancho) centrada en la esquina inferior derecha, en
+  `scale(0)`; en hover pasa a `scale(1) rotate(160deg)` en 650 ms
+  (`cubic-bezier(0.45, 0, 0.25, 1)`), así crece girando en diagonal hasta la
+  esquina superior izquierda. El texto cambia a blanco con 200 ms de retraso
+  para no perderse sobre el fondo claro.
+- Pruebas: `navbar.spec.ts` comprueba `button.logout-btn`. Revisado en Edge
+  sin interfaz con capturas a 0, 120, 250, 330 y 900 ms del hover.

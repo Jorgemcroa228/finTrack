@@ -199,7 +199,8 @@ button {
 /* ---------- Pages and forms ---------- */
 .page {
   max-width: 720px;
-  margin: 2.5rem auto;
+  /* Room at the top for the fixed navbar, visible from the start (spec 009). */
+  margin: 6rem auto 2.5rem;
   padding: 0 1rem;
 }
 
@@ -207,14 +208,9 @@ button {
   color: var(--sky-blue-dark);
 }
 
-/* Pages with the navbar visible from the top (spec 009): leave room for it. */
-.page.has-navbar {
-  margin-top: 6rem;
-}
-
 /* Narrow screens: the navbar wraps onto two lines (about 104px tall). */
 @media (max-width: 560px) {
-  .page.has-navbar {
+  .page {
     margin-top: 8rem;
   }
 }

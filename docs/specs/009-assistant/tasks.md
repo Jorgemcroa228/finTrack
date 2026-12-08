@@ -42,6 +42,15 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
       `account.page.spec.ts` (`has-navbar` en el `<main>`). Revisado en Edge
       sin interfaz: el navbar no tapa "Mi cuenta" de 320 a 1280 px.
 
+## Navbar en todas las páginas menos la principal (cambio pedido el 2026-12-08)
+- [x] T10. Navbar visible desde arriba en todas las páginas menos `/` (que
+      sigue con 1100 px) y espacio arriba en `.page` y `AppShell`; sustituye a
+      T5, T6 y T9.
+      Prueba: `navbar.spec.ts` reescrito; suite completa en verde (120).
+      Revisado en Edge sin interfaz a 390 y 1280 px en `/`, `/login`,
+      `/signup`, `/wallets`, `/account`, `/admin/users`, `/dashboard`,
+      `/incomes`, `/expenses` y `/assistant`: el navbar nunca tapa el título.
+
 ## Cierre
 - [x] T7. Suite completa `ng test` en verde.
 - [ ] T8. Verificación manual (lista en la sección Pruebas de `plan.md`).

@@ -9,7 +9,7 @@
       @if (isAdmin()) {
         <a routerLink="/admin/users" class="nav-link">Admin</a>
       }
-      <button type="button" class="wave-btn" (click)="logout()">Log out</button>
+      <button type="button" class="logout-btn" (click)="logout()">Log out</button>
     } @else {
       <a routerLink="/login" class="sky-btn">Log in</a>
       <a routerLink="/signup" class="sky-btn">Sign up</a>
