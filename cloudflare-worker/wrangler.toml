@@ -1,0 +1,14 @@
+# FinTrack email notifications (spec 005, M5).
+name = "fintrack-notifications"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Not secret. Without a verified domain in Resend use its test sender, which
+# can only deliver to the email of the Resend account owner.
+[vars]
+EMAIL_FROM = "FinTrack <onboarding@resend.dev>"
+
+# Secrets (never in this file):
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put WORKER_SECRET
+# For `wrangler dev`, put them in .dev.vars (git-ignored); see .dev.vars.example.

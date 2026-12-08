@@ -1,0 +1,3 @@
+# Copy to .dev.vars (git-ignored) for `npm run dev`. Never commit real values.
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
+WORKER_SECRET=una-frase-larga-y-aleatoria-compartida-con-el-backend

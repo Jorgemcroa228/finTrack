@@ -1,0 +1,18 @@
+{
+  "name": "fintrack-notifications",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FinTrack email notifications: Cloudflare Worker that sends emails through Resend (spec 005, M5).",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.1"
+  }
+}

@@ -169,9 +169,16 @@ entity, dto):
 - Respuestas: 202 si Resend acepta; 502 si Resend falla.
 - Secretos con `wrangler secret put RESEND_API_KEY` y `WORKER_SECRET`;
   `EMAIL_FROM` como variable en `wrangler.toml`.
-- Archivos: `src/index.ts` (router), `src/email.ts` (plantillas),
-  `src/resend.ts` (cliente), `test/*.test.ts`, `wrangler.toml`, `package.json`,
-  `tsconfig.json`, `README.md`.
+- Archivos: `src/index.ts` (solo el *handler* por defecto: el runtime de Workers
+  trata cada exportación del módulo principal como un punto de entrada y no
+  arranca si exporta otra cosa), `src/handler.ts` (ruta, secreto, límites,
+  respuestas), `src/validate.ts` (cuerpo), `src/email.ts` (plantillas, escape
+  HTML, formato de dinero y fecha), `src/resend.ts` (cliente), `src/types.ts`,
+  `test/worker.test.ts`, `wrangler.toml`, `vitest.config.ts`, `package.json`,
+  `tsconfig.json`, `.dev.vars.example`, `README.md`.
+- Extras de seguridad: comparación del secreto sin fuga por tiempos, cuerpo
+  máximo de 8 KB (413), asunto sin saltos de línea y sin correos en los logs;
+  500 si falta configuración.
 
 ### Backend
 - `com.fintrack.notification`: `NotificationClient` (`RestClient` a
