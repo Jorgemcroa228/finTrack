@@ -181,4 +181,16 @@ manual.
 - Toda la web en Bebas Neue (DevTools → Computed → Rendered Fonts). Con la red
   bloqueada a `fonts.googleapis.com` se ve la fuente del sistema.
 - Contraste del texto de la tarjeta ≥ 4,5:1 (DevTools → selector de color).
+  Con la tarjeta "clay" (T11), medido sobre los píxeles reales: pista de abajo
+  5,2:1, errores 5,7–6,5:1.
 - Peso de `auth-bg.webp` < 300 KB (pestaña Red).
+
+## Cambio: tarjeta "clay" (T11, 2026-12-08)
+- `styles.css`: la clase `.liquid-glass` (y su reflejo `::before`, el
+  `backdrop-filter` y las reglas de transparencia reducida) se sustituye por
+  `.clay-card`: `border-radius: 50px`, degradado `#e0f4fc` → `--sky-blue-light`
+  → `--sky-blue`, tres sombras internas abajo y cinco externas en capas en
+  `rgba(12, 74, 110, …)`, texto `--sky-blue-dark`, errores `#991b1b`.
+  Atribución "Uiverse.io by adamgiebl" en el comentario.
+- `login.page.html` / `signup.page.html`: `class="clay-card form"`.
+- Pruebas: `login.page.spec.ts` y `signup.page.spec.ts` comprueban `clay-card`.
