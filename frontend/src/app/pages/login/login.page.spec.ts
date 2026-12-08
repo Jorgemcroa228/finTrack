@@ -66,8 +66,8 @@ describe('LoginPage', () => {
     expect(navigate).not.toHaveBeenCalled();
   });
 
-  it('uses the blue liquid glass box and the wave fill button (spec 006)', () => {
-    expect(el.querySelector('form')?.classList).toContain('liquid-glass');
+  it('uses the sky-blue clay card and the wave fill button (spec 006)', () => {
+    expect(el.querySelector('form')?.classList).toContain('clay-card');
     expect(el.querySelector('button[type="submit"]')?.classList).toContain('wave-fill-btn');
   });
 

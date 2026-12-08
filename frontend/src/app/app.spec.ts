@@ -20,6 +20,8 @@ describe('App', () => {
     expect(el.querySelector('router-outlet')).not.toBeNull();
     // Footer on every page, after the routed content (spec 007).
     expect(el.querySelector('router-outlet + app-footer')).not.toBeNull();
+    // Assistant shortcut on every page (spec 009).
+    expect(el.querySelector('app-assistant-fab a[href="/assistant"]')).not.toBeNull();
     // The sky band belongs to the home page only, not to the shell.
     expect(el.querySelector('[data-testid="sky-hero"]')).toBeNull();
     // The network background belongs to /login and /signup only (spec 006).

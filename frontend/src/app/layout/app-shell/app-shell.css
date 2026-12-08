@@ -95,3 +95,21 @@
     font-size: 0.8rem;
   }
 }
+
+/* Pages with the site navbar visible from the top (spec 009): leave room for it. */
+.shell.has-navbar {
+  padding-top: 6rem;
+}
+
+@media (min-width: 721px) {
+  .shell.has-navbar .menu {
+    top: 6rem;
+  }
+}
+
+/* Narrow screens: the navbar wraps onto two lines (about 104px tall). */
+@media (max-width: 560px) {
+  .shell.has-navbar {
+    padding-top: 8rem;
+  }
+}

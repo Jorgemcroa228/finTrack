@@ -24,5 +24,26 @@ describe('AppShell', () => {
     ]);
     expect(links[0].getAttribute('aria-current')).toBe('page');
     expect(el.querySelector('router-outlet')).not.toBeNull();
+    expect(el.querySelector('.shell')!.classList).not.toContain('has-navbar');
+  });
+
+  it('leaves room for the site navbar only on /assistant (spec 009)', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideRouter([
+        { path: 'dashboard', component: Stub },
+        { path: 'assistant', component: Stub },
+      ])],
+    });
+    const router = TestBed.inject(Router);
+    const fixture = TestBed.createComponent(AppShell);
+    const shell = () => (fixture.nativeElement as HTMLElement).querySelector('.shell')!;
+
+    await router.navigateByUrl('/assistant');
+    await fixture.whenStable();
+    expect(shell().classList).toContain('has-navbar');
+
+    await router.navigateByUrl('/dashboard');
+    await fixture.whenStable();
+    expect(shell().classList).not.toContain('has-navbar');
   });
 });
