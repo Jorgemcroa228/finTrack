@@ -20,6 +20,8 @@ pruebas pasan.
  - Pruebas backend: cd backend && ./mvnw test
  - Frontend: cd frontend && npm start (puerto 4200)
  - Pruebas frontend: cd frontend && ng test
+ - Agente CrewAI (spec 010): cd crewai-agent && .venv/Scripts/python main.py "pregunta"
+ - Pruebas agente CrewAI: cd crewai-agent && .venv/Scripts/python -m pytest
 ## Reglas
 - Toda spec debe tener pruebas unitarias.
 - No agregues dependencias sin preguntar.
