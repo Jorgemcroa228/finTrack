@@ -1,5 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, computed } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+
+import { currentPathSignal } from '../../core/routing/current-path';
+
+/** Finance pages where the site navbar is shown from the top (spec 009). */
+export const NAVBAR_PATHS = ['/assistant'];
 
 /**
  * Layout of the finance pages (spec 005), with its own menu so the existing
@@ -12,6 +17,10 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   styleUrl: './app-shell.css',
 })
 export class AppShell {
+  private readonly path = currentPathSignal();
+  /** Leave room for the fixed site navbar on these pages. */
+  protected readonly hasNavbar = computed(() => NAVBAR_PATHS.includes(this.path()));
+
   protected readonly links = [
     { path: '/dashboard', label: 'Dashboard' },
     { path: '/incomes', label: 'Ingresos' },

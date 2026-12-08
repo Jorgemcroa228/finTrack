@@ -22,6 +22,8 @@ describe('Navbar', () => {
           { path: 'login', component: Stub },
           { path: 'signup', component: Stub },
           { path: 'wallets', component: Stub },
+          { path: 'assistant', component: Stub },
+          { path: 'account', component: Stub },
         ]),
         provideHttpClient(),
         provideHttpClientTesting(),
@@ -159,6 +161,23 @@ describe('Navbar', () => {
       const el = fixture.nativeElement as HTMLElement;
 
       for (const path of ['/login', '/signup']) {
+        await router.navigateByUrl(path);
+        await fixture.whenStable();
+        expect(isShown(el)).toBe(true);
+      }
+
+      await router.navigateByUrl('/wallets');
+      await fixture.whenStable();
+      expect(isHidden(el)).toBe(true);
+    });
+
+    it('is visible from the top on /assistant and /account (spec 009)', async () => {
+      setScroll(0);
+      const router = TestBed.inject(Router);
+      const fixture = TestBed.createComponent(Navbar);
+      const el = fixture.nativeElement as HTMLElement;
+
+      for (const path of ['/assistant', '/account']) {
         await router.navigateByUrl(path);
         await fixture.whenStable();
         expect(isShown(el)).toBe(true);

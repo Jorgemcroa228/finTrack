@@ -1,6 +1,6 @@
 <main class="page">
   <h1>Sign up</h1>
-  <form class="liquid-glass form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <form class="clay-card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="field">
       <label for="signup-name">Nombre</label>
       <input id="signup-name" type="text" formControlName="name" autocomplete="name" />
@@ -29,7 +29,7 @@
       <p class="error-banner" role="alert">{{ message }}</p>
     }
 
-    <button type="submit" class="wave-fill-btn" [disabled]="loading()">Sign up</button>
+    <button type="submit" class="neu-btn" [disabled]="loading()">Sign up</button>
     <p class="hint">¿Ya tienes cuenta? <a routerLink="/login">Log in</a></p>
   </form>
 </main>

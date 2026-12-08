@@ -1,6 +1,6 @@
 <main class="page">
   <h1>Log in</h1>
-  <form class="liquid-glass form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <form class="clay-card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="field">
       <label for="login-email">Correo</label>
       <input id="login-email" type="email" formControlName="email" autocomplete="email" />
@@ -21,7 +21,7 @@
       <p class="error-banner" role="alert">{{ message }}</p>
     }
 
-    <button type="submit" class="wave-fill-btn" [disabled]="loading()">Log in</button>
+    <button type="submit" class="neu-btn" [disabled]="loading()">Log in</button>
     <p class="hint">¿No tienes cuenta? <a routerLink="/signup">Sign up</a></p>
   </form>
 </main>

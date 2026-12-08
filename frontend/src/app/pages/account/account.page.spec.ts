@@ -41,6 +41,10 @@ describe('AccountPage', () => {
     expect((el.querySelector('#account-name') as HTMLInputElement).value).toBe('Ana');
   });
 
+  it('leaves room at the top for the navbar (spec 009)', () => {
+    expect(el.querySelector('main.page')!.classList).toContain('has-navbar');
+  });
+
   it('updates the account and the session name', async () => {
     typeInto(el, '#account-name', 'Ana B');
     typeInto(el, '#account-current-password', 'password1');

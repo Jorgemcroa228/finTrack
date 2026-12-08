@@ -28,7 +28,8 @@
 
 .brand {
   color: var(--sky-blue-dark);
-  font-size: 1.5rem;
+  font-size: 1.9rem;
+  font-weight: bolder;
   font-weight: 800;
   text-decoration: none;
 }

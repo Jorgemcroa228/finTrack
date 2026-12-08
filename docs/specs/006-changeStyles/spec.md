@@ -133,3 +133,30 @@ API, las validaciones ni el comportamiento de los formularios (spec 001).
    blanco, sin aprobar): esta spec la **reemplaza** en lo visual. ¿Se descarta
    la 004 o se conserva lo que no choca (mostrar contraseña, estado
    "Entrando…", foco inicial)?
+
+## Cambio: tarjeta "clay" en azul cielo y azul claro (2026-12-08)
+A pedido del usuario, los formularios de Log in y Sign up dejan el vidrio azul
+oscuro y usan el diseño de la tarjeta `adamgiebl/horrible-rabbit-39` de
+uiverse.io (claymorphism), en azul claro y azul cielo:
+- Esquinas muy redondeadas (50 px).
+- Fondo en degradado de azul muy claro (`#e0f4fc`) a azul claro
+  (`--sky-blue-light`) y azul cielo (`--sky-blue`) abajo.
+- Sombras internas en la parte de abajo que dan volumen y sombras externas en
+  capas, todas en el azul del footer muy transparente.
+- Como el fondo ahora es claro, el texto pasa a azul oscuro (`--sky-blue-dark`)
+  y los errores a rojo oscuro (`#991b1b`); todo el texto queda ≥ 4,5:1.
+- Con "más contraste" del sistema: fondo blanco con borde azul oscuro.
+- Posición, tamaño, campos y botones no cambian.
+
+## Cambio: botón "neumorphism" en Log in y Sign up (2026-12-08)
+A pedido del usuario, los botones de envío de los formularios de Log in y Sign
+up dejan el barrido `#0000d6` y usan el diseño del botón
+`adamgiebl/lucky-donkey-6` de uiverse.io (neumorphism):
+- Mismo color que la tarjeta (azul claro, `--sky-blue-light`), con una sombra
+  azul cielo oscura abajo a la derecha y una casi blanca arriba a la izquierda,
+  para que parezca en relieve sobre la tarjeta.
+- Texto azul oscuro (`--sky-blue-dark`, unos 7,5:1).
+- Al pasar el mouse el borde se vuelve blanco; al pulsar, las sombras se
+  achican (el botón "se hunde").
+- Foco con teclado: contorno azul oscuro. Mientras envía: semitransparente.
+- Los botones Log in / Sign up del navbar no cambian.
