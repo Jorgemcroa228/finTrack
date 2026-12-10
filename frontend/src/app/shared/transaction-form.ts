@@ -57,7 +57,7 @@ function notInFuture(control: AbstractControl<string>): ValidationErrors | null 
       </div>
       <div class="actions">
         <button type="submit" class="wave-btn" [disabled]="busy()">{{ editing() ? 'Guardar cambios' : submitLabel() }}</button>
-        @if (editing()) {
+        @if (editing() || cancellable()) {
           <button type="button" class="wave-btn" (click)="cancelled.emit()">Cancelar</button>
         }
       </div>
@@ -75,11 +75,17 @@ export class TransactionForm implements OnInit {
   /** Transaction being edited; null to create a new one. */
   readonly editing = input<Transaction | null>(null);
   readonly busy = input(false);
+  /** Overrides the create button text (e.g. "Agregar dinero" in a wallet, spec 011). */
+  readonly submitText = input<string | null>(null);
+  /** Shows "Cancelar" also when creating. */
+  readonly cancellable = input(false);
   readonly saved = output<TransactionInput>();
   readonly cancelled = output<void>();
 
   protected readonly today = todayIso();
-  protected readonly submitLabel = computed(() => (this.type() === 'INCOME' ? 'Agregar ingreso' : 'Agregar gasto'));
+  protected readonly submitLabel = computed(
+    () => this.submitText() ?? (this.type() === 'INCOME' ? 'Agregar ingreso' : 'Agregar gasto'),
+  );
   protected readonly categories = signal<{ id: number; name: string }[]>([]);
 
   protected readonly form = inject(NonNullableFormBuilder).group({

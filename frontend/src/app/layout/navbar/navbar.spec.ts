@@ -73,6 +73,19 @@ describe('Navbar', () => {
     expect(links(el)).not.toContain('Log in');
   });
 
+  it('with session links to the dashboard (spec 005)', async () => {
+    TestBed.inject(AuthService).setToken(sessionToken('USER', 'Ana'));
+    const el = await render();
+    const dashboard = Array.from(el.querySelectorAll('a')).find((a) => a.textContent?.trim() === 'Dashboard');
+
+    expect(dashboard?.getAttribute('href')).toBe('/dashboard');
+    expect(links(el).indexOf('Dashboard')).toBeLessThan(links(el).indexOf('Wallets'));
+  });
+
+  it('without session has no dashboard link', async () => {
+    expect(links(await render())).not.toContain('Dashboard');
+  });
+
   it('shows Admin only for an ADMIN', async () => {
     TestBed.inject(AuthService).setToken(sessionToken('ADMIN', 'Root'));
     const el = await render();

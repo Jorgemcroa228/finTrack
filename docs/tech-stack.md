@@ -35,6 +35,15 @@ Puerto: **3000** (`server.port=3000`). Prefijo de rutas: `/api`.
 
 Puerto: **4200**. URL de la API: `http://localhost:3000/api` (definida en `environment.ts`).
 
+## Agente IA (`/ai-agent`, spec 012)
+| Tecnología | Uso |
+|------------|-----|
+| Python 3.13 | Lenguaje. |
+| LangChain (`langchain`, `langchain-google-genai`) | Agente con herramientas y salida estructurada sobre Gemini (`gemini-2.5-flash`). Reemplaza a CrewAI (spec 010). |
+| FastAPI + Uvicorn | Servicio HTTP `POST /chat`. Puerto **8000**. |
+| python-dotenv | Leer `ai-agent/.env`. |
+| pytest + httpx | Pruebas unitarias (`httpx` lo usa el `TestClient` de FastAPI). |
+
 ## Comandos
 | Acción | Comando |
 |--------|---------|

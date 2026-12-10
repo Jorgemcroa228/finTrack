@@ -9,10 +9,11 @@ describe('TransactionList', () => {
     id: 3, description: 'Mercado', amount: 120.5, type: 'EXPENSE', date: '2026-12-01', category: { id: 4, name: 'Alimentación' },
   };
 
-  async function render(list: Transaction[], actions = true) {
+  async function render(list: Transaction[], actions = true, showWallet = true) {
     const fixture = TestBed.createComponent(TransactionList);
     fixture.componentRef.setInput('transactions', list);
     fixture.componentRef.setInput('actions', actions);
+    fixture.componentRef.setInput('showWallet', showWallet);
     const edits: Transaction[] = [];
     const removes: Transaction[] = [];
     fixture.componentInstance.edit.subscribe((t) => edits.push(t));
@@ -48,6 +49,21 @@ describe('TransactionList', () => {
     clickButton(el, 'Eliminar');
     expect(removes).toEqual([tx]);
     expect(confirm).toHaveBeenCalledTimes(2);
+  });
+
+  it('labels movements that belong to a wallet (spec 011)', async () => {
+    const inWallet: Transaction = { ...tx, id: 4, wallet: { id: 5, name: 'Ahorros' } };
+    const { el } = await render([tx, inWallet]);
+    const rows = el.querySelectorAll('[data-testid="transaction"]');
+
+    expect(rows[0].querySelector('.wallet-tag')).toBeNull();
+    expect(rows[1].querySelector('.wallet-tag')?.textContent?.trim()).toBe('Billetera: Ahorros');
+  });
+
+  it('can hide the wallet label (inside the wallet history)', async () => {
+    const { el } = await render([{ ...tx, wallet: { id: 5, name: 'Ahorros' } }], false, false);
+
+    expect(el.querySelector('.wallet-tag')).toBeNull();
   });
 
   it('hides the actions and shows the empty text', async () => {

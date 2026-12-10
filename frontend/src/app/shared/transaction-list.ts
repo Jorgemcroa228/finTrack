@@ -15,7 +15,12 @@ import { MoneyPipe } from './money.pipe';
           <li class="item" data-testid="transaction">
             <div class="main">
               <span class="description">{{ tx.description }}</span>
-              <span class="meta">{{ tx.category.name }} · {{ tx.date | date: 'd MMM y' : 'UTC' }}</span>
+              <span class="meta">
+                {{ tx.category.name }} · {{ tx.date | date: 'd MMM y' : 'UTC' }}
+                @if (showWallet() && tx.wallet; as wallet) {
+                  · <span class="wallet-tag">Billetera: {{ wallet.name }}</span>
+                }
+              </span>
             </div>
             <span class="amount" [class.expense]="tx.type === 'EXPENSE'">
               {{ tx.type === 'EXPENSE' ? '−' : '+' }} {{ tx.amount | money }}
@@ -41,6 +46,7 @@ import { MoneyPipe } from './money.pipe';
     .main { display: grid; gap: 0.15rem; min-width: 0; }
     .description { font-weight: 600; overflow-wrap: anywhere; }
     .meta { color: #475569; font-size: 0.85rem; }
+    .wallet-tag { font-weight: 600; color: var(--sky-blue-text); }
     .amount { font-weight: 700; color: #15803d; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .amount.expense { color: var(--danger); }
     .buttons { display: flex; gap: 0.5rem; }
@@ -58,6 +64,8 @@ export class TransactionList {
   readonly transactions = input.required<Transaction[]>();
   readonly actions = input(true);
   readonly emptyText = input('No hay movimientos todavía.');
+  /** "Billetera: X" label (spec 011); off inside the wallet's own history. */
+  readonly showWallet = input(true);
   readonly edit = output<Transaction>();
   readonly remove = output<Transaction>();
 

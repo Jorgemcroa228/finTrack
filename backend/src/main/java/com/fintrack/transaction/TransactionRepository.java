@@ -19,11 +19,11 @@ import com.fintrack.category.TransactionType;
  */
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 
-    @EntityGraph(attributePaths = "category")
+    @EntityGraph(attributePaths = { "category", "wallet" })
     Optional<Transaction> findByIdAndUserId(Long id, Long userId);
 
     @Query("""
-        select t from Transaction t join fetch t.category
+        select t from Transaction t join fetch t.category left join fetch t.wallet
         where t.userId = :userId and t.type = :type
           and (cast(:from as LocalDate) is null or t.transactionDate >= :from)
           and (cast(:to as LocalDate) is null or t.transactionDate <= :to)
@@ -32,8 +32,23 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
     List<Transaction> search(@Param("userId") Long userId, @Param("type") TransactionType type,
             @Param("from") LocalDate from, @Param("to") LocalDate to);
 
-    @EntityGraph(attributePaths = "category")
+    @EntityGraph(attributePaths = { "category", "wallet" })
     List<Transaction> findTop5ByUserIdOrderByTransactionDateDescIdDesc(Long userId);
+
+    // ---- Wallet movements (spec 011). The wallet itself is already checked to belong to the user. ----
+
+    /** Sum of one type of movement of a wallet (0 if none). Balance = INCOME sum - EXPENSE sum. */
+    @Query("""
+        select coalesce(sum(t.amount), 0) from Transaction t
+        where t.wallet.id = :walletId and t.type = :type
+        """)
+    BigDecimal sumByWallet(@Param("walletId") Long walletId, @Param("type") TransactionType type);
+
+    /** Latest movements of a wallet: newest date first, then the last one registered. */
+    @EntityGraph(attributePaths = { "category", "wallet" })
+    List<Transaction> findByWalletIdOrderByTransactionDateDescIdDesc(Long walletId, Pageable page);
+
+    long countByWalletId(Long walletId);
 
     @Query("""
         select coalesce(sum(t.amount), 0) from Transaction t

@@ -17,6 +17,7 @@ ingresos y gastos y saber en qué se va su dinero.
 | 001 | Login | Navbar, registro, login con JWT, gestión de la cuenta y billeteras con contraseña. |
 | 002–004 | Diseño | Navbar con scroll, cielo, animación de la cartera, rediseño de Log in / Sign up (004 sin aprobar). |
 | 005 | Completar FinTrack | Ingresos y gastos por categoría, dashboard, asistente IA (Gemini), correos (Cloudflare Worker + Resend) y despliegue. |
+| 012 | Agente IA | Agente de finanzas personales con LangChain + Gemini, servido con FastAPI (reemplaza al de CrewAI, spec 010). |
 
 ## Fuera de alcance (por ahora)
 - Varias monedas.

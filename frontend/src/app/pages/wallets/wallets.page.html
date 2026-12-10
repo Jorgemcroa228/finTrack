@@ -6,30 +6,86 @@
       <p class="error-banner" role="alert">{{ message }}</p>
     }
     @for (wallet of wallets(); track wallet.id) {
-      <div class="wallet" data-testid="wallet">
-        <span class="wallet-name">{{ wallet.name }}</span>
+      <div class="wallet-block" data-testid="wallet-block">
+        <div class="wallet" data-testid="wallet">
+          <span class="wallet-name">{{ wallet.name }}</span>
+
+          @if (unlocked()[wallet.id]; as detail) {
+            <span class="balance" data-testid="balance">{{ detail.balance | money }}</span>
+          } @else if (openId() === wallet.id) {
+            <form class="unlock" [formGroup]="unlockForm" (ngSubmit)="unlock(wallet.id)" novalidate>
+              <label class="sr-only" [for]="'unlock-' + wallet.id">Contraseña de {{ wallet.name }}</label>
+              <input
+                [id]="'unlock-' + wallet.id"
+                type="password"
+                formControlName="password"
+                placeholder="Contraseña"
+                autocomplete="off"
+              />
+              <button type="submit" class="wave-btn">Abrir</button>
+            </form>
+          } @else {
+            <button type="button" class="wave-btn" (click)="startUnlock(wallet.id)">Ver saldo</button>
+          }
+        </div>
+        @if (openId() === wallet.id && unlockError(); as message) {
+          <p class="error-banner" role="alert">{{ message }}</p>
+        }
 
         @if (unlocked()[wallet.id]; as detail) {
-          <span class="balance">$ {{ detail.balance | number: '1.2-2' }}</span>
-        } @else if (openId() === wallet.id) {
-          <form class="unlock" [formGroup]="unlockForm" (ngSubmit)="unlock(wallet.id)" novalidate>
-            <label class="sr-only" [for]="'unlock-' + wallet.id">Contraseña de {{ wallet.name }}</label>
-            <input
-              [id]="'unlock-' + wallet.id"
-              type="password"
-              formControlName="password"
-              placeholder="Contraseña"
-              autocomplete="off"
-            />
-            <button type="submit" class="wave-btn">Abrir</button>
-          </form>
-        } @else {
-          <button type="button" class="wave-btn" (click)="startUnlock(wallet.id)">Ver saldo</button>
+          <div class="wallet-body">
+            <!-- Agregar dinero / Agregar gasto (spec 011) -->
+            <div class="movement-actions">
+              <button type="button" class="wave-btn" (click)="openMovement(wallet.id, 'INCOME')"
+                [attr.aria-expanded]="movement()?.walletId === wallet.id && movement()?.type === 'INCOME'">
+                Agregar dinero
+              </button>
+              <button type="button" class="wave-btn" (click)="openMovement(wallet.id, 'EXPENSE')"
+                [attr.aria-expanded]="movement()?.walletId === wallet.id && movement()?.type === 'EXPENSE'">
+                Agregar gasto
+              </button>
+            </div>
+
+            <p class="movement-status" role="status">{{ movementStatus()[wallet.id] }}</p>
+
+            @if (movement(); as open) {
+              @if (open.walletId === wallet.id) {
+                <div class="movement-form" data-testid="movement-form">
+                  <h3>{{ open.type === 'INCOME' ? 'Agregar dinero' : 'Agregar gasto' }} a {{ wallet.name }}</h3>
+                  @if (movementError(); as message) {
+                    <p class="error-banner" role="alert">{{ message }}</p>
+                  }
+                  <!-- Separate blocks so the form is recreated (and reloads its categories) when the type changes. -->
+                  @if (open.type === 'INCOME') {
+                    <app-transaction-form type="INCOME" submitText="Agregar dinero" [cancellable]="true"
+                      [busy]="movementBusy()" (saved)="addMovement(wallet.id, $event)" (cancelled)="cancelMovement()" />
+                  } @else {
+                    <app-transaction-form type="EXPENSE" submitText="Agregar gasto" [cancellable]="true"
+                      [busy]="movementBusy()" (saved)="addMovement(wallet.id, $event)" (cancelled)="cancelMovement()" />
+                  }
+                </div>
+              }
+            }
+
+            <!-- Historial: latest movements of this wallet (spec 011) -->
+            <section class="history" [attr.aria-label]="'Historial de ' + wallet.name">
+              <h3>Historial</h3>
+              <app-transaction-list
+                [transactions]="detail.movements"
+                [actions]="false"
+                [showWallet]="false"
+                emptyText="Esta billetera todavía no tiene movimientos."
+              />
+              @if (detail.totalMovements > detail.movements.length) {
+                <p class="hint history-more" data-testid="history-more">
+                  Mostrando {{ detail.movements.length }} de {{ detail.totalMovements }} movimientos.
+                  Ver todos en <a routerLink="/incomes">Ingresos</a> y <a routerLink="/expenses">Gastos</a>.
+                </p>
+              }
+            </section>
+          </div>
         }
       </div>
-      @if (openId() === wallet.id && unlockError(); as message) {
-        <p class="error-banner" role="alert">{{ message }}</p>
-      }
     } @empty {
       <p class="hint">Todavía no tienes billeteras.</p>
     }

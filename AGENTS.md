@@ -20,6 +20,8 @@ pruebas pasan.
  - Pruebas backend: cd backend && ./mvnw test
  - Frontend: cd frontend && npm start (puerto 4200)
  - Pruebas frontend: cd frontend && ng test
+ - Agente IA (spec 012, LangChain + FastAPI): cd ai-agent && .venv/Scripts/python -m uvicorn app.main:create_app --factory --port 8000
+ - Pruebas agente IA: cd ai-agent && .venv/Scripts/python -m pytest
 ## Reglas
 - Toda spec debe tener pruebas unitarias.
 - No agregues dependencias sin preguntar.

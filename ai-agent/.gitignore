@@ -1,0 +1,5 @@
+# Local secrets (GEMINI_API_KEY): never commit
+.env
+.venv/
+__pycache__/
+.pytest_cache/

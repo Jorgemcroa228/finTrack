@@ -5,10 +5,12 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
 No pasar al siguiente módulo sin terminar y verificar el actual.
 
 ## Antes de empezar
-- [ ] T0. Resolver las 10 decisiones pendientes de `spec.md` (PostgreSQL, Java 21,
+- [x] T0. Resolver las 10 decisiones pendientes de `spec.md` (PostgreSQL, Java 21,
       ADMIN, billeteras, carpetas, navegación privada, dominio de Resend,
       cuentas de despliegue, dependencias nuevas, spec 004) y ajustar `plan.md`
       si alguna respuesta difiere de lo recomendado.
+      Cerrada (2026-12-08): decisiones resueltas por el usuario (MySQL, Java 17, solo
+      páginas nuevas). Quedan para el despliegue: dominio de Resend y cuentas.
 
 ## M0 - Base técnica
 - [x] T1. Propiedades nuevas en `application.properties` (`CORS_ALLOWED_ORIGIN`,
@@ -26,9 +28,11 @@ No pasar al siguiente módulo sin terminar y verificar el actual.
       Prueba: `CategoryControllerTest`.
 
 ## M2 - Autenticación
-- [ ] T5. Enlace de entrada al dashboard: **pendiente de decisión**, porque el
+- [x] T5. Enlace de entrada al dashboard: **pendiente de decisión**, porque el
       usuario pidió no modificar el frontend existente (login lleva a
       `/wallets` y la navbar no tiene enlace a `/dashboard`).
+      Hecho (2026-12-08): enlace "Dashboard" en la navbar con sesión, antes de
+      "Wallets". Prueba: `navbar.spec.ts` (2 nuevas).
 
 ## M3 - Movimientos
 - [x] T6. Backend: `TransactionService` y `TransactionController` (CRUD,
@@ -50,9 +54,11 @@ No pasar al siguiente módulo sin terminar y verificar el actual.
       Pruebas: `DashboardServiceTest`, `DashboardControllerTest`.
 - [x] T12. Frontend: `CategoryBarChart` y `DashboardPage`.
       Pruebas: `category-bar-chart.spec.ts`, `dashboard.page.spec.ts`.
-- [ ] T13. Verificación manual de M1–M4 en local (dos usuarios, datos tras reiniciar).
+- [x] T13. Verificación manual de M1–M4 en local (dos usuarios, datos tras reiniciar).
       Hecho por API contra MySQL local (migraciones V4/V5, CRUD, dashboard,
       aislamiento entre dos usuarios: 404). Falta revisarlo en el navegador.
+      Hecho (2026-12-08): además, prueba de punta a punta (24/24) con dos usuarios y
+      revisión en el navegador (dashboard con datos reales).
 
 ## M5 - Notificaciones
 - [x] T14. Dependencias aprobadas (`wrangler`, `typescript`, `vitest`, solo de desarrollo).
@@ -64,13 +70,15 @@ No pasar al siguiente módulo sin terminar y verificar el actual.
       `NotificationListener` (`AFTER_COMMIT` + `@Async`) y `NotificationClient`.
       Pruebas: `NotificationClientTest`, `NotificationListenerTest`,
       `AuthServiceTest` y `TransactionServiceTest` (eventos).
-- [ ] T16. Verificación manual con `wrangler dev`: llega el correo al
+- [x] T16. Verificación manual con `wrangler dev`: llega el correo al
       registrarse y al crear un gasto; con el Worker apagado todo se guarda igual.
       Hecho con clave de Resend falsa: el backend llama al Worker (`wrangler dev`),
       el Worker valida y llama a Resend (502 por la clave falsa) y el registro y
       el gasto se guardan igual (201). Con la clave real (2026-12-08) Resend
       aceptó los dos correos (202, enviados a `delivered@resend.dev`). Falta
       verlos llegar a un buzón propio registrándose desde la app.
+      Hecho (2026-12-08) con la clave real de Resend: 4 avisos (2 bienvenidas, 2
+      gastos) a direcciones de prueba `delivered+…@resend.dev`, todos 202.
 
 ## M6 - Agente IA
 - [x] T17. Backend: `GeminiClient`, `AssistantTools` (`getBalance`,
@@ -84,15 +92,22 @@ No pasar al siguiente módulo sin terminar y verificar el actual.
       responden con las cifras del dashboard; otro usuario no ve esos datos.
 
 ## M7 - Despliegue (cada paso se confirma contigo antes de ejecutarlo)
-- [ ] T20. Preparación: `environment.production.ts`, `fileReplacements`,
+- [x] T20. Preparación: `environment.production.ts`, `fileReplacements`,
       `vercel.json`, variables documentadas, `.gitignore` de secretos.
       Prueba: `ng build` de producción y `./mvnw package` sin errores.
+      Hecho (2026-12-08): `frontend/vercel.json` (build y rutas a `index.html`),
+      `.gitignore` raíz para secretos; `npm run build:prod` y `./mvnw package` sin
+      errores.
 - [ ] T21. Railway: proyecto, MySQL y backend con sus variables (`railway up`).
 - [ ] T22. Cloudflare: secretos y `wrangler deploy`; `WORKER_URL` en Railway.
 - [ ] T23. Vercel: `vercel --prod`; `CORS_ALLOWED_ORIGIN` en Railway con la URL de Vercel.
 - [ ] T24. `docs/deployment.md` con pasos, comandos y URLs finales.
+      Borrador hecho (2026-12-08): `docs/deployment.md` con pasos y comandos; faltan
+      las URLs finales (al desplegar).
 
 ## Cierre
-- [ ] T25. `./mvnw test`, `ng test`, `npm test` (Worker) y builds sin errores.
+- [x] T25. `./mvnw test`, `ng test`, `npm test` (Worker) y builds sin errores.
+      Hecho (2026-12-08): backend 145, frontend 136, Worker 14, agente CrewAI 33; builds
+      sin errores.
 - [ ] T26. Verificación en producción (lista de `plan.md` → Pruebas →
       Verificación manual) y marcar los criterios de aceptación de `spec.md`.

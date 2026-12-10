@@ -9,6 +9,7 @@ import org.hibernate.type.SqlTypes;
 
 import com.fintrack.category.Category;
 import com.fintrack.category.TransactionType;
+import com.fintrack.wallet.Wallet;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -54,6 +55,11 @@ public class Transaction {
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
+    /** Wallet the movement was added to (spec 011), or null for a plain income/expense. Never changes. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "wallet_id")
+    private Wallet wallet;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -61,8 +67,13 @@ public class Transaction {
     }
 
     public Transaction(Long userId, TransactionType type) {
+        this(userId, type, null);
+    }
+
+    public Transaction(Long userId, TransactionType type, Wallet wallet) {
         this.userId = userId;
         this.type = type;
+        this.wallet = wallet;
     }
 
     @PrePersist
@@ -106,6 +117,15 @@ public class Transaction {
 
     public Category getCategory() {
         return category;
+    }
+
+    public Wallet getWallet() {
+        return wallet;
+    }
+
+    /** What this movement adds to its wallet balance: +amount for an income, -amount for an expense. */
+    public BigDecimal signedAmount() {
+        return type == TransactionType.INCOME ? amount : amount.negate();
     }
 
     public LocalDateTime getCreatedAt() {

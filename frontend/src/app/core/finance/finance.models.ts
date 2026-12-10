@@ -14,6 +14,8 @@ export interface Transaction {
   /** ISO date, YYYY-MM-DD. */
   date: string;
   category: { id: number; name: string };
+  /** Wallet the movement was added to (spec 011); null/absent for a plain income or expense. */
+  wallet?: { id: number; name: string } | null;
 }
 
 export interface TransactionInput {

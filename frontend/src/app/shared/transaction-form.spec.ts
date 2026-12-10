@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { API, submitForm, typeInto } from '../../testing/test-helpers';
+import { API, clickButton, submitForm, typeInto } from '../../testing/test-helpers';
 import { Transaction, TransactionInput } from '../core/finance/finance.models';
 import { TransactionForm } from './transaction-form';
 
@@ -12,12 +12,15 @@ describe('TransactionForm', () => {
   let http: HttpTestingController;
   let saved: TransactionInput[];
 
-  async function render(editing: Transaction | null = null) {
+  async function render(editing: Transaction | null = null, extra: Record<string, unknown> = {}) {
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(TransactionForm);
     fixture.componentRef.setInput('type', 'EXPENSE');
     fixture.componentRef.setInput('editing', editing);
+    for (const [name, value] of Object.entries(extra)) {
+      fixture.componentRef.setInput(name, value);
+    }
     saved = [];
     fixture.componentInstance.saved.subscribe((v) => saved.push(v));
     el = fixture.nativeElement;
@@ -87,5 +90,21 @@ describe('TransactionForm', () => {
     expect((el.querySelector('#tx-description') as HTMLInputElement).value).toBe('Bus');
     expect((el.querySelector('#tx-category') as HTMLSelectElement).selectedOptions[0].textContent?.trim()).toBe('Transporte');
     expect(el.textContent).toContain('Guardar cambios');
+  });
+
+  it('has no Cancelar when creating, unless it is cancellable', async () => {
+    await render();
+    expect(Array.from(el.querySelectorAll('button')).map((b) => b.textContent?.trim())).toEqual(['Agregar gasto']);
+  });
+
+  it('accepts a custom button text and a Cancelar button (wallets, spec 011)', async () => {
+    await render(null, { submitText: 'Agregar gasto a la billetera', cancellable: true });
+    let cancelled = 0;
+    fixture.componentInstance.cancelled.subscribe(() => cancelled++);
+
+    expect(Array.from(el.querySelectorAll('button')).map((b) => b.textContent?.trim()))
+      .toEqual(['Agregar gasto a la billetera', 'Cancelar']);
+    clickButton(el, 'Cancelar');
+    expect(cancelled).toBe(1);
   });
 });
