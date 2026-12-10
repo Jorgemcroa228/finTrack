@@ -98,10 +98,15 @@ No pasar al siguiente módulo sin terminar y verificar el actual.
       Hecho (2026-12-08): `frontend/vercel.json` (build y rutas a `index.html`),
       `.gitignore` raíz para secretos; `npm run build:prod` y `./mvnw package` sin
       errores.
-- [ ] T21. Railway: proyecto, MySQL y backend con sus variables (`railway up`).
+- [x] T21. Railway: proyecto, MySQL y backend con sus variables (`railway up`).
+      Hecho en Azure en lugar de Railway (2026-12-09): MySQL Flexible B1ms y App
+      Service B1 (Java 17) en Chile Central; ver `docs/deployment.md`.
 - [ ] T22. Cloudflare: secretos y `wrangler deploy`; `WORKER_URL` en Railway.
-- [ ] T23. Vercel: `vercel --prod`; `CORS_ALLOWED_ORIGIN` en Railway con la URL de Vercel.
-- [ ] T24. `docs/deployment.md` con pasos, comandos y URLs finales.
+- [x] T23. Vercel: `vercel --prod`; `CORS_ALLOWED_ORIGIN` en Railway con la URL de Vercel.
+      Hecho en Azure en lugar de Vercel (2026-12-09): sitio estático de Azure
+      Storage; `CORS_ALLOWED_ORIGIN` con su URL.
+- [x] T24. `docs/deployment.md` con pasos, comandos y URLs finales.
+      Completado (2026-12-09) con las URLs reales de Azure.
       Borrador hecho (2026-12-08): `docs/deployment.md` con pasos y comandos; faltan
       las URLs finales (al desplegar).
 
@@ -109,5 +114,7 @@ No pasar al siguiente módulo sin terminar y verificar el actual.
 - [x] T25. `./mvnw test`, `ng test`, `npm test` (Worker) y builds sin errores.
       Hecho (2026-12-08): backend 145, frontend 136, Worker 14, agente CrewAI 33; builds
       sin errores.
-- [ ] T26. Verificación en producción (lista de `plan.md` → Pruebas →
+- [x] T26. Verificación en producción (lista de `plan.md` → Pruebas →
+      Hecho (2026-12-09): API 24/24 y navegador 33/33 sobre las URLs públicas.
+      Pendientes fuera de esta task: correos (T22) y asistente (clave Gemini).
       Verificación manual) y marcar los criterios de aceptación de `spec.md`.

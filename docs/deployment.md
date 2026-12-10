@@ -1,8 +1,9 @@
 # Despliegue de FinTrack
 
 Guía para publicar FinTrack con la línea de comandos (spec 005, M7).
-**Estado:** borrador. Los comandos están preparados, pero nada está desplegado
-todavía; las URLs finales se completarán al desplegar (tabla al final).
+**Estado (2026-12-09):** **desplegado en Azure** (sección "Despliegue real en
+Azure"). Las secciones de Railway / Vercel / Cloudflare quedan como alternativa;
+el Worker de correos todavía no está desplegado.
 
 ## Piezas
 | Pieza | Dónde | Cómo se publica |
@@ -99,12 +100,54 @@ el backend (`railway up`).
 6. Con otro usuario, nada de lo anterior es visible.
 7. Recargar `/wallets` directamente: carga (no 404).
 
-## URLs finales (completar al desplegar)
-| Pieza | URL |
-|-------|-----|
-| Frontend | _pendiente_ |
-| Backend | _pendiente_ |
-| Worker | _pendiente_ |
+## Despliegue real en Azure (2026-12-09)
+Suscripción "Azure for Students". Solo permite las regiones brazilsouth,
+chilecentral, canadacentral, francecentral y spaincentral; MySQL Flexible
+solo está disponible en chilecentral y spaincentral, y Static Web Apps en
+ninguna. Por eso todo va en **Chile Central** y el frontend usa el sitio web
+estático de Azure Storage.
+
+| Pieza | Recurso | URL |
+|-------|---------|-----|
+| Frontend | Storage `fintrackwebc15584` (sitio estático, `$web`) | https://fintrackwebc15584.z47.web.core.windows.net |
+| Backend | App Service `fintrack-api-c15584` (plan `fintrack-plan`, B1 Linux, Java 17) | https://fintrack-api-c15584.azurewebsites.net/api |
+| Base de datos | MySQL Flexible `fintrack-db-c15584` (B1ms, 8.0, BD `fintrack`) | privada (solo servicios de Azure) |
+| Worker de correos | — | pendiente (`npx wrangler login`) |
+
+Todo está en el grupo de recursos `fintrack-rg`. Para borrarlo todo:
+`az group delete -n fintrack-rg`.
+
+### Variables del backend (App Service → Configuración)
+`DB_URL` (`jdbc:mysql://fintrack-db-c15584.mysql.database.azure.com:3306/fintrack?sslMode=REQUIRED`),
+`DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `CORS_ALLOWED_ORIGIN` (URL del
+frontend), `PORT=80`, `SERVER_PORT=80`. La contraseña de la base y el
+`JWT_SECRET` se generaron al azar y solo están en Azure.
+
+Faltan, para activar funciones:
+```powershell
+az webapp config appsettings set -g fintrack-rg -n fintrack-api-c15584 --settings GEMINI_API_KEY=TU_CLAVE
+# Cuando el Worker esté desplegado:
+az webapp config appsettings set -g fintrack-rg -n fintrack-api-c15584 --settings WORKER_URL=https://... WORKER_SECRET=EL_MISMO_DEL_WORKER
+```
+
+### Volver a desplegar
+```powershell
+# Backend
+cd backend; ./mvnw package -DskipTests
+az webapp deploy -g fintrack-rg -n fintrack-api-c15584 --src-path target/backend-0.0.1-SNAPSHOT.jar --type jar
+# Frontend (luego: git checkout -- src/environments/environment.production.ts)
+cd frontend; $env:API_URL="https://fintrack-api-c15584.azurewebsites.net/api"; npm run build:prod
+az storage blob upload-batch --account-name fintrackwebc15584 --auth-mode key -d '$web' -s dist/frontend/browser --overwrite
+```
+
+### Notas
+- El sitio estático usa `index.html` también como página de error: las rutas
+  como `/wallets` cargan la aplicación aunque el código HTTP sea 404.
+- El cortafuegos de MySQL permite "todos los servicios de Azure" (regla
+  `azure-access`); la base exige TLS y contraseña.
+- Verificado en producción (2026-12-09): API de punta a punta 24/24 y
+  navegador 33/33 sobre las URLs de arriba, con usuarios temporales borrados
+  al terminar.
 
 ## Verificado en local (2026-12-08)
 - `npm run build:prod` (frontend) y `./mvnw package` (backend) sin errores.
