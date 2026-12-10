@@ -1,6 +1,5 @@
 package com.fintrack.wallet;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
@@ -28,9 +27,6 @@ public class Wallet {
 
     @Column(name = "password_hash", nullable = false, length = 100)
     private String passwordHash;
-
-    @Column(nullable = false, precision = 15, scale = 2)
-    private BigDecimal balance = BigDecimal.ZERO;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -65,10 +61,6 @@ public class Wallet {
 
     public String getPasswordHash() {
         return passwordHash;
-    }
-
-    public BigDecimal getBalance() {
-        return balance;
     }
 
     public LocalDateTime getCreatedAt() {

@@ -127,6 +127,27 @@ Frontend (`ng test`):
 Manual: criterios de aceptación 1 a 7 de `spec.md` con backend, frontend y
 Worker locales.
 
+## Cambios durante la implementación (2026-12-08)
+- **Sin pruebas de repositorio contra una base real:** el backend no tiene
+  infraestructura para eso (todas las pruebas usan mocks) y agregarla (H2,
+  Testcontainers) sería una dependencia nueva. En su lugar:
+  - El "seguro" de V6 se probó en MySQL real con tablas temporales: pasa con
+    todos los saldos en 0 y se detiene (`ck_v6_all_zero`) si alguno no lo es.
+  - La base `fintrack` del usuario está en V5 y todas sus billeteras tienen
+    saldo 0, así que V6 se aplicará al arrancar el backend.
+  - Las consultas nuevas (`sumByWallet`, `findByWalletId…`, `countByWalletId`,
+    el bloqueo) se validaron arrancando el backend nuevo contra MySQL sin
+    migraciones (`spring.flyway.enabled=false`, `ddl-auto=none`): Hibernate
+    las acepta al iniciar.
+  - Falta la prueba de extremo a extremo con V6 aplicada (T10).
+- El historial reutiliza `app-transaction-list` con `actions=false` y el nuevo
+  `showWallet=false`; el formulario reutiliza `app-transaction-form` con los
+  nuevos `submitText` y `cancellable`.
+- El saldo de la billetera usa `MoneyPipe` (`$ 500.000,00`) en lugar del
+  formato anterior (`$ 500,000.00`), como el resto de la web.
+- La consulta del historial es `findByWalletIdOrderByTransactionDateDescIdDesc`
+  con `PageRequest.of(0, 10)`.
+
 ## Riesgos
 - **Eliminar `wallets.balance`:** irreversible; por eso la migración comprueba
   antes que todos los saldos sean 0.

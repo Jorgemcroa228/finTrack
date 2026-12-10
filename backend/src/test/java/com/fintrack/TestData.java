@@ -51,6 +51,15 @@ public final class TestData {
         return transaction;
     }
 
+    /** A movement added to a wallet (spec 011). */
+    public static Transaction walletTransaction(long id, long userId, Wallet wallet, Category category,
+            String description, String amount, LocalDate date) {
+        Transaction transaction = new Transaction(userId, category.getType(), wallet);
+        transaction.update(description, new BigDecimal(amount), date, category);
+        ReflectionTestUtils.setField(transaction, "id", id);
+        return transaction;
+    }
+
     /** MockMvc request authenticated as the given user id and role. */
     public static JwtRequestPostProcessor jwtFor(long userId, Role role) {
         return SecurityMockMvcRequestPostProcessors.jwt()

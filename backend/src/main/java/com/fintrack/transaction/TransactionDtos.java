@@ -28,12 +28,19 @@ public final class TransactionDtos {
     public record CategoryRef(Long id, String name) {
     }
 
+    /** Wallet a movement belongs to (spec 011); only id and name, never the balance. */
+    public record WalletRef(Long id, String name) {
+    }
+
+    /** wallet is null for a plain income/expense. */
     public record TransactionResponse(
-        Long id, String description, BigDecimal amount, TransactionType type, LocalDate date, CategoryRef category) {
+        Long id, String description, BigDecimal amount, TransactionType type, LocalDate date, CategoryRef category,
+        WalletRef wallet) {
 
         public static TransactionResponse from(Transaction t) {
+            WalletRef wallet = t.getWallet() == null ? null : new WalletRef(t.getWallet().getId(), t.getWallet().getName());
             return new TransactionResponse(t.getId(), t.getDescription(), t.getAmount(), t.getType(),
-                t.getTransactionDate(), new CategoryRef(t.getCategory().getId(), t.getCategory().getName()));
+                t.getTransactionDate(), new CategoryRef(t.getCategory().getId(), t.getCategory().getName()), wallet);
         }
     }
 }

@@ -42,7 +42,7 @@ class TransactionControllerTest {
         {"type":"EXPENSE","description":"Mercado","amount":120.5,"date":"2026-12-01","categoryId":4}
         """;
     private static final TransactionResponse RESPONSE = new TransactionResponse(3L, "Mercado", new BigDecimal("120.50"),
-        TransactionType.EXPENSE, LocalDate.of(2026, 12, 1), new CategoryRef(4L, "Alimentación"));
+        TransactionType.EXPENSE, LocalDate.of(2026, 12, 1), new CategoryRef(4L, "Alimentación"), null);
 
     @Autowired
     private MockMvc mockMvc;

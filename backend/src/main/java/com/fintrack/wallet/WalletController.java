@@ -17,6 +17,8 @@ import com.fintrack.common.CurrentUser;
 import com.fintrack.wallet.WalletDtos.CreateWalletRequest;
 import com.fintrack.wallet.WalletDtos.UnlockWalletRequest;
 import com.fintrack.wallet.WalletDtos.WalletDetail;
+import com.fintrack.wallet.WalletDtos.WalletMovementRequest;
+import com.fintrack.wallet.WalletDtos.WalletMovementResponse;
 import com.fintrack.wallet.WalletDtos.WalletSummary;
 
 import jakarta.validation.Valid;
@@ -46,5 +48,13 @@ public class WalletController {
     public WalletDetail unlock(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id,
             @Valid @RequestBody UnlockWalletRequest request) {
         return walletService.unlock(CurrentUser.id(jwt), id, request.password());
+    }
+
+    /** "Agregar dinero" / "Agregar gasto" (spec 011). */
+    @PostMapping("/{id}/movements")
+    @ResponseStatus(HttpStatus.CREATED)
+    public WalletMovementResponse addMovement(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id,
+            @Valid @RequestBody WalletMovementRequest request) {
+        return walletService.addMovement(CurrentUser.id(jwt), id, request);
     }
 }
