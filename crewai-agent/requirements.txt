@@ -1,7 +1,0 @@
-# FinTrack CrewAI agent (spec 010). Versions pinned at install time.
-crewai[google-genai]==1.15.50
-google-genai==1.65.0
-python-dotenv==1.2.4
-
-# Tests only
-pytest==9.2.0

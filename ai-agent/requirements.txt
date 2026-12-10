@@ -1,0 +1,10 @@
+# FinTrack AI agent (spec 012): LangChain + Gemini + FastAPI. Versions pinned at install time.
+langchain==1.5.3
+langchain-google-genai==4.6.0
+fastapi==0.166.0
+uvicorn==0.56.0
+python-dotenv==1.2.4
+
+# Tests only
+pytest==9.2.0
+httpx==0.29.0

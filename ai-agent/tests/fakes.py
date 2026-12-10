@@ -1,6 +1,6 @@
 """Fake FinTrack client for tests: in-memory data, records every call."""
 
-from fintrack_agent.api_client import SessionExpired
+from app.api_client import SessionExpired
 
 
 def tx(id, amount, date, category, description="x", type="EXPENSE"):
@@ -31,3 +31,25 @@ class FakeClient:
     def _check(self):
         if self.expired:
             raise SessionExpired("Tu sesión venció: inicia sesión de nuevo.")
+
+
+# --- Fake chat model for the agent tests (no Gemini calls) ---------------------
+
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel  # noqa: E402
+from langchain_core.messages import AIMessage  # noqa: E402
+
+
+class FakeToolModel(GenericFakeChatModel):
+    """Replays scripted AI messages (with tool calls); ignores bound tools."""
+
+    def bind_tools(self, tools, **kwargs):
+        return self
+
+
+def call(name, args, id=None):
+    return {"name": name, "args": args, "id": id or f"call_{name}", "type": "tool_call"}
+
+
+def fake_model(*tool_call_rounds):
+    """One AIMessage per round, each with the given tool calls."""
+    return FakeToolModel(messages=iter([AIMessage(content="", tool_calls=list(r)) for r in tool_call_rounds]))

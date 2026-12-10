@@ -5,12 +5,7 @@ from urllib.parse import parse_qs, urlparse
 
 import pytest
 
-from fintrack_agent.api_client import (
-    FinTrackClient,
-    FinTrackUnavailable,
-    InvalidCredentials,
-    SessionExpired,
-)
+from app.api_client import FinTrackClient, FinTrackUnavailable, SessionExpired
 
 TOKEN = "header.payload.signature"
 
@@ -43,14 +38,6 @@ class FakeApi(BaseHTTPRequestHandler):
             return self._send(200, [{"id": 1, "amount": 40}])
         return self._send(500, {"message": "boom"})
 
-    def do_POST(self):
-        length = int(self.headers.get("Content-Length", 0))
-        body = json.loads(self.rfile.read(length))
-        FakeApi.requests.append({"method": "POST", "path": self.path, "body": body})
-        if body == {"email": "ana@mail.com", "password": "password1"}:
-            return self._send(200, {"token": TOKEN, "user": {"name": "Ana"}})
-        return self._send(401, {"message": "bad credentials"})
-
 
 @pytest.fixture
 def api_url():
@@ -60,19 +47,6 @@ def api_url():
     thread.start()
     yield f"http://127.0.0.1:{server.server_port}/api"
     server.shutdown()
-
-
-def test_login_keeps_the_token_and_returns_the_name(api_url):
-    client = FinTrackClient(api_url)
-
-    assert client.login("ana@mail.com", "password1") == "Ana"
-    assert client.has_session
-    assert FakeApi.requests[0]["path"] == "/api/auth/login"
-
-
-def test_wrong_credentials(api_url):
-    with pytest.raises(InvalidCredentials):
-        FinTrackClient(api_url).login("ana@mail.com", "wrong")
 
 
 def test_sends_the_bearer_token_and_the_query(api_url):
@@ -99,7 +73,7 @@ def test_401_means_session_expired(api_url):
 
 def test_no_session_does_not_call_the_api(api_url):
     with pytest.raises(SessionExpired):
-        FinTrackClient(api_url).dashboard()
+        FinTrackClient(api_url, token="").dashboard()
     assert FakeApi.requests == []
 
 
@@ -109,4 +83,9 @@ def test_backend_down_is_unavailable():
 
 
 def test_repr_never_shows_the_token():
-    assert TOKEN not in repr(FinTrackClient("http://x/api", token=TOKEN))
+    assert TOKEN not in repr(FinTrackClient("http://x/api", TOKEN))
+
+
+def test_other_http_errors_are_unavailable(api_url):
+    with pytest.raises(FinTrackUnavailable, match="500"):
+        FinTrackClient(api_url, token=TOKEN)._get("/unknown")

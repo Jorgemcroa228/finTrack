@@ -1,6 +1,6 @@
 from decimal import Decimal
 
-from fintrack_agent.money import format_cop, to_decimal, total
+from app.money import format_cop, to_decimal, total
 
 
 def test_total_has_no_float_rounding_errors():

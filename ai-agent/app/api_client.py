@@ -1,7 +1,8 @@
 """Minimal read-only client for the FinTrack REST API (standard library only).
 
-Every request carries the user's JWT, so the backend keeps enforcing that each
-user only sees their own data. The token is never printed.
+Every request carries the user's JWT, received by the service in the
+Authorization header, so the backend keeps enforcing that each user only sees
+their own data. The token is never printed.
 """
 
 import json
@@ -17,10 +18,6 @@ class FinTrackError(Exception):
     """Base error for the FinTrack API."""
 
 
-class InvalidCredentials(FinTrackError):
-    """Wrong email or password on login."""
-
-
 class SessionExpired(FinTrackError):
     """The token is missing, invalid or expired (HTTP 401)."""
 
@@ -30,7 +27,7 @@ class FinTrackUnavailable(FinTrackError):
 
 
 class FinTrackClient:
-    def __init__(self, api_url: str, token: str | None = None, timeout: float = TIMEOUT_SECONDS):
+    def __init__(self, api_url: str, token: str, timeout: float = TIMEOUT_SECONDS):
         self._api_url = api_url.rstrip("/")
         self._token = token
         self._timeout = timeout
@@ -39,21 +36,8 @@ class FinTrackClient:
         state = "con sesión" if self._token else "sin sesión"
         return f"FinTrackClient({self._api_url!r}, {state})"
 
-    @property
-    def has_session(self) -> bool:
-        return bool(self._token)
-
-    def login(self, email: str, password: str) -> str:
-        """Logs in and keeps the token in memory. Returns the user's name."""
-        try:
-            data = self._request("POST", "/auth/login", body={"email": email, "password": password}, auth=False)
-        except SessionExpired as ex:
-            raise InvalidCredentials("Correo o contraseña incorrectos.") from ex
-        self._token = data["token"]
-        return (data.get("user") or {}).get("name", "")
-
     def dashboard(self) -> dict[str, Any]:
-        return self._request("GET", "/dashboard")
+        return self._get("/dashboard")
 
     def transactions(self, tx_type: str, date_from: str | None = None, date_to: str | None = None) -> list[dict]:
         params = {"type": tx_type}
@@ -61,19 +45,13 @@ class FinTrackClient:
             params["from"] = date_from
         if date_to:
             params["to"] = date_to
-        return self._request("GET", "/transactions?" + urllib.parse.urlencode(params))
+        return self._get("/transactions?" + urllib.parse.urlencode(params))
 
-    def _request(self, method: str, path: str, body: dict | None = None, auth: bool = True) -> Any:
-        headers = {"Accept": "application/json"}
-        data = None
-        if body is not None:
-            headers["Content-Type"] = "application/json"
-            data = json.dumps(body).encode("utf-8")
-        if auth:
-            if not self._token:
-                raise SessionExpired("No has iniciado sesión.")
-            headers["Authorization"] = f"Bearer {self._token}"
-        request = urllib.request.Request(self._api_url + path, data=data, headers=headers, method=method)
+    def _get(self, path: str) -> Any:
+        if not self._token:
+            raise SessionExpired("No has iniciado sesión.")
+        headers = {"Accept": "application/json", "Authorization": f"Bearer {self._token}"}
+        request = urllib.request.Request(self._api_url + path, headers=headers, method="GET")
         try:
             with urllib.request.urlopen(request, timeout=self._timeout) as response:
                 raw = response.read()

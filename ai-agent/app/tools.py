@@ -1,20 +1,18 @@
-"""Read-only CrewAI tools over the FinTrack API (spec 010).
+"""Read-only LangChain tools over the FinTrack API (spec 012).
 
-Built with a factory so every tool uses the client holding the user's session
-(and tests can pass a fake client). Tools answer in compact Spanish text; bad
-input or API problems come back as messages the agent can act on. An expired
-session is also recorded in `ToolState`, because CrewAI turns tool exceptions
-into text for the model: the CLI checks the flag and asks the user to log in.
+`make_tools(client)` builds the tools for one request, bound to the client that
+holds that user's token, so users never share state (and tests can pass a fake
+client). Tools answer in compact Spanish text. Bad input comes back as a
+message the model can correct; `SessionExpired` and `FinTrackUnavailable`
+propagate so the API can answer 401 / 502.
 """
 
 from collections import defaultdict
-from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from crewai.tools import BaseTool, tool
+from langchain_core.tools import BaseTool, tool
 
-from .api_client import FinTrackUnavailable, SessionExpired
 from .money import format_cop, to_decimal, total
 
 MAX_MOVEMENTS = 50
@@ -111,48 +109,26 @@ def balance_periodo_text(client, desde: str = "", hasta: str = "") -> str:
     return "\n".join(lines)
 
 
-SESSION_EXPIRED_MESSAGE = "La sesión del usuario venció. No sigas consultando datos."
-
-
-@dataclass
-class ToolState:
-    """What happened during the run, read by the CLI afterwards."""
-
-    session_expired: bool = False
-
-
-def make_tools(client, state: ToolState | None = None) -> list[BaseTool]:
+def make_tools(client) -> list[BaseTool]:
     """The three read-only tools, bound to the user's API client."""
-    state = state if state is not None else ToolState()
-
-    def _safe(fn):
-        def wrapper(*args, **kwargs):
-            try:
-                return fn(*args, **kwargs)
-            except SessionExpired:
-                state.session_expired = True
-                return SESSION_EXPIRED_MESSAGE
-            except FinTrackUnavailable as ex:
-                return f"No se pudieron consultar los datos: {ex}"
-        return wrapper
 
     @tool("resumen_financiero")
     def resumen_financiero() -> str:
         """Resumen de TODO el historial del usuario: ingresos totales, gastos totales,
         balance, gastos por categoría y últimos movimientos. Sin parámetros."""
-        return _safe(resumen_financiero_text)(client)
+        return resumen_financiero_text(client)
 
     @tool("listar_movimientos")
     def listar_movimientos(tipo: str, desde: str = "", hasta: str = "") -> str:
         """Lista los movimientos de un tipo en un período (máximo 50, los más recientes).
         tipo: 'INCOME' (ingresos) o 'EXPENSE' (gastos).
         desde / hasta: fechas 'AAAA-MM-DD'; vacío = sin límite."""
-        return _safe(listar_movimientos_text)(client, tipo, desde, hasta)
+        return listar_movimientos_text(client, tipo, desde, hasta)
 
     @tool("balance_periodo")
     def balance_periodo(desde: str = "", hasta: str = "") -> str:
         """Ingresos, gastos, balance y gastos por categoría de un período.
         desde / hasta: fechas 'AAAA-MM-DD'; vacío = sin límite."""
-        return _safe(balance_periodo_text)(client, desde, hasta)
+        return balance_periodo_text(client, desde, hasta)
 
     return [resumen_financiero, listar_movimientos, balance_periodo]
