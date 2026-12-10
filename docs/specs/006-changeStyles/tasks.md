@@ -4,10 +4,12 @@ Spec: `spec.md`. Plan: `plan.md`.
 Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
 
 ## Antes de empezar
-- [ ] T0. Resolver las preguntas abiertas de `spec.md`: dónde va el fondo (1),
+- [x] T0. Resolver las preguntas abiertas de `spec.md`: dónde va el fondo (1),
       qué botones llevan la ola (2), Bebas Neue en todo o solo títulos (3),
       Google Fonts o archivo local (4) y qué pasa con la spec 004 (5). Si no hay
       respuesta, se usan las opciones por defecto (así se implementó).
+      T0 cerrada: el usuario pidió "crea todo lo que falte"; quedan las opciones
+      por defecto, que son las implementadas.
 
 ## Fuente
 - [x] T1. Bebas Neue: `preconnect` + `<link>` de Google Fonts con
@@ -70,5 +72,8 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
 
 ## Cierre
 - [x] T6. Ejecutar `ng test` completo y `ng build` sin errores.
-- [ ] T7. Verificación manual en el navegador (lista de `plan.md` → Pruebas →
+- [x] T7. Verificación manual en el navegador (lista de `plan.md` → Pruebas →
       Verificación manual) y marcar los criterios de aceptación de `spec.md`.
+      Hecho (2026-12-08): Bebas Neue en todo, fondo de red solo en login/signup,
+      tarjeta clay y botón neumorphism, botón Log out cuadrado con el color del
+      footer.

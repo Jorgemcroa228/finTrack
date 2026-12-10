@@ -3,6 +3,13 @@
 Spec: `spec.md`. Plan: `plan.md`.
 Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
 
+> **Estado (2026-12-08): no se implementa.** Esta spec nunca se aprobó y su
+> diseño (tarjeta de vidrio blanca, selector segmentado) quedó reemplazado por
+> la spec 006 (tarjeta clay, botón neumorphism, fondo de red), que el usuario
+> pidió después. Construirla desharía esos cambios. Pendiente de confirmar con
+> el usuario si se descarta o si se toman solo sus mejoras de accesibilidad
+> (mostrar contraseña, "Entrando…", foco inicial, `aria-invalid`).
+
 ## Antes de empezar
 - [ ] T0. Resolver las preguntas abiertas de `spec.md`: nombre de la carpeta
       (1), cielo debajo de la tarjeta (2), color del botón principal (3) y

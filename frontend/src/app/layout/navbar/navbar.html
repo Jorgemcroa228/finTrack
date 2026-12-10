@@ -4,6 +4,7 @@
   <nav class="actions" aria-label="Principal">
     @if (user(); as u) {
       <span class="user-name">{{ u.name }}</span>
+      <a routerLink="/dashboard" class="nav-link">Dashboard</a>
       <a routerLink="/wallets" class="nav-link">Wallets</a>
       <a routerLink="/account" class="nav-link">Account</a>
       @if (isAdmin()) {

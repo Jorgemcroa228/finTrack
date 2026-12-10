@@ -55,6 +55,13 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
 ## Cierre
 - [x] T17. Documentar `JWT_SECRET`, `JWT_EXPIRATION_MINUTES`, `ADMIN_EMAIL` y
        `ADMIN_PASSWORD` en `backend/README.md`.
-- [ ] T18. Verificación manual (dos usuarios, admin, hashes en MySQL,
+- [x] T18. Verificación manual (dos usuarios, admin, hashes en MySQL,
        persistencia tras reiniciar, efecto de ola) y marcar los criterios de
        aceptación de `spec.md`.
+      Avance (2026-12-08): dos usuarios temporales por API contra MySQL; contraseñas
+      guardadas con BCrypt (2/2 en la base); aislamiento (404 al abrir la
+      billetera de otro); datos que persisten entre reinicios. Administrador (2026-12-08): creado al arrancar con
+      ADMIN_EMAIL/ADMIN_PASSWORD temporales; lista usuarios, borra uno, un USER
+      recibe 403; página /admin/users y enlace Admin en el navegador (5/5 + 1/1).
+      Se borró al terminar. El "efecto de ola" fue reemplazado (spec 006,
+      T13).

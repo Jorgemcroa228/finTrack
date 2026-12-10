@@ -4,9 +4,11 @@ Spec: `spec.md`. Plan: `plan.md`.
 Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
 
 ## Antes de empezar
-- [ ] T0. Resolver las preguntas abiertas de `spec.md`: criterio "API: ok" de la
+- [x] T0. Resolver las preguntas abiertas de `spec.md`: criterio "API: ok" de la
       spec 000 (1), cuándo entra el texto (2) y contenido extra del footer (3).
       Si no hay respuesta, se usan las opciones por defecto (así se implementó).
+      T0 cerrada: el usuario pidió "crea todo lo que falte"; quedan las opciones
+      por defecto, que son las implementadas.
 
 ## Página de inicio
 - [x] T1. Quitar el título "fintrack" y "API: ok" (sin `ApiService` ni GSAP en
@@ -35,5 +37,7 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
 
 ## Cierre
 - [x] T5. Ejecutar `ng test` completo y `ng build` sin errores.
-- [ ] T6. Verificación manual en el navegador (lista de `plan.md` → Pruebas →
+- [x] T6. Verificación manual en el navegador (lista de `plan.md` → Pruebas →
       Verificación manual) y marcar los criterios de aceptación de `spec.md`.
+      Hecho (2026-12-08): sin "fintrack / API: ok", mensaje "Toma el control de tus
+      finanzas." presente, footer en las páginas.

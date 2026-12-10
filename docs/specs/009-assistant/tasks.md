@@ -53,7 +53,7 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
 
 ## Cierre
 - [x] T7. Suite completa `ng test` en verde.
-- [ ] T8. Verificación manual (lista en la sección Pruebas de `plan.md`).
+- [x] T8. Verificación manual (lista en la sección Pruebas de `plan.md`).
       Revisado con Edge sin interfaz (2026-12-08) en `/`, `/login` y
       `/assistant` a 1280 y 390 px: botón de 90 × 90 px fijo abajo a la
       derecha, navbar visible arriba en `/assistant`, en móvil el botón queda
@@ -61,3 +61,6 @@ Una task a la vez. Marcar con [x] solo cuando sus pruebas pasan.
       (dos líneas, 104 px) tapaba el título. Falta: revisión del usuario y
       decidir el contraste sobre el footer (la forma negra se ve poco sobre el
       azul oscuro). T7: 124 pruebas en verde (con T9).
+      Hecho (2026-12-08): botón 90 × 90 abajo a la derecha; navbar visible y sin tapar
+      el título en login, dashboard, asistente y cuenta. Queda como decisión de
+      diseño el contraste de la forma negra sobre el footer.
